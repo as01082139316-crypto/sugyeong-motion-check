@@ -1,0 +1,82 @@
+/* 수경명상센터 움직임 체크 — Service Worker (v2-1)
+   - 앱 셸(index.html, manifest.json, 아이콘)만 캐시합니다.
+   - 페이지 이동(navigation)은 network-first: 새 버전이 올라오면 자동 반영, 오프라인이면 캐시.
+   - MediaPipe CDN 등 외부 요청은 network-first로 그대로 통과시키며 캐시하지 않습니다.
+*/
+const CACHE_NAME = 'sugyeong-motion-v2-1';
+const APP_SHELL = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(APP_SHELL))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+
+  // 외부 요청(MediaPipe CDN·모델 등): network-first 통과, 캐시하지 않음
+  if (url.origin !== self.location.origin) {
+    event.respondWith(
+      fetch(req).catch(() => caches.match(req).then((r) => r || Response.error()))
+    );
+    return;
+  }
+
+  // 페이지 이동: network-first → 최신 index.html 자동 반영, 오프라인 시 캐시
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+          }
+          return res;
+        })
+        .catch(() =>
+          caches.match('./index.html')
+            .then((r) => r || caches.match('./'))
+            .then((r) => r || Response.error())
+        )
+    );
+    return;
+  }
+
+  // 같은 출처 정적 파일: cache-first + 백그라운드 갱신
+  event.respondWith(
+    caches.match(req).then((cached) => {
+      const network = fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => cached || Response.error());
+      return cached || network;
+    })
+  );
+});

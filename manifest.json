@@ -1,0 +1,25 @@
+{
+  "name": "수경명상센터 움직임 체크",
+  "short_name": "움직임 체크",
+  "description": "움직임명상 수련 전·후 정렬과 균형을 살펴보는 참고 체크 — 사진은 기기 안에서만 처리됩니다.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F5F0",
+  "theme_color": "#2F5249",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
