@@ -262,6 +262,70 @@
   .cmp-table tr.cmp-hero td.name { border-left: 7px solid var(--sage); }
   .cmp-val .band-badge { font-size: 15.5px; padding: 3px 10px; margin-top: 4px; }
   .cmp-band-note { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink-3); margin-top: 2px; }
+
+  /* ---------- v2.2: 전·후 비교를 한 화면에서 쉽게 ---------- */
+  .tab-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: var(--gold); color: #1F2A26; font-size: 15px; font-weight: 900; vertical-align: 1px; }
+  .seg-btn.active .tab-badge { background: #FFF7E0; color: var(--sage-dark); }
+  .mode-btn { position: relative; }
+  .mode-count { position: absolute; top: 5px; right: 6px; padding: 1px 6px; border-radius: 999px; font-size: 12.5px; font-weight: 800; background: var(--sage-soft); color: var(--sage-dark); line-height: 1.45; white-space: nowrap; }
+  .mode-count.full { background: var(--gold); color: #1F2A26; }
+  .mode-count.zero { color: var(--ink-3); }
+  .mode-btn.active .mode-count { background: #FFF7E0; color: var(--sage-dark); }
+  .mode-btn.active .mode-count.full { background: var(--gold); color: #1F2A26; }
+
+  .cmp-upload { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .cmp-upload-card { border: 2px solid var(--sage-line); border-radius: 16px; background: #FBFAF6; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .cmp-upload-card.has { border-color: var(--sage); background: #FFFFFF; }
+  .cmp-upload-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .cmp-upload-title { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 21px; font-weight: 900; color: #fff; background: var(--sage); border-radius: 999px; padding: 4px 16px; line-height: 1.35; }
+  .cmp-upload-card.after .cmp-upload-title { background: var(--gold); color: #1F2A26; }
+  .cmp-upload-state { font-size: 16px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--sage-soft); color: var(--sage-dark); white-space: nowrap; line-height: 1.35; }
+  .cmp-upload-state.on { background: #DFEFE6; color: #17502F; border: 2px solid #95C4A9; }
+  .cmp-upload-state.off { background: var(--gold-soft); color: #6A4C0C; border: 2px solid var(--gold); }
+  .cmp-upload-thumb { position: relative; border-radius: 12px; background: #E8EDE9; border: 2px dashed var(--sage-line); min-height: 220px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .cmp-upload-card.has .cmp-upload-thumb { border-style: solid; border-color: var(--sage-line); }
+  .cmp-upload-thumb canvas { display: block; width: 100%; height: auto; max-height: 340px; object-fit: contain; }
+  .cmp-upload-empty { text-align: center; color: var(--ink-2); font-size: 18px; font-weight: 700; padding: 18px 10px; line-height: 1.5; }
+  .cmp-upload-empty svg { width: 58px; height: 58px; display: block; margin: 0 auto 8px; color: #8FA99D; }
+  .cmp-upload-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .cmp-upload-btns .btn { min-height: 58px; padding: 8px 10px; font-size: 19px; }
+  .cmp-upload-btns .btn svg { width: 22px; height: 22px; }
+  .cmp-upload-edit { width: 100%; min-height: 56px; font-size: 18px; padding: 6px 12px; border-radius: 12px; }
+  .cmp-upload-status { font-size: 17px; color: var(--ink-2); font-weight: 700; min-height: 24px; line-height: 1.4; }
+  @media (max-width: 640px) {
+    .cmp-upload { grid-template-columns: minmax(0, 1fr); }
+    .cmp-upload-thumb { min-height: 170px; }
+    .cmp-upload-thumb canvas { max-height: 260px; }
+  }
+
+  .quick-compare { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 2px 0 2px; }
+  .quick-compare .btn { min-height: 60px; font-size: 21px; flex: 1 1 240px; max-width: 100%; }
+  .quick-compare-note { font-size: 18px; font-weight: 700; color: var(--ink-2); flex: 1 1 220px; line-height: 1.4; }
+
+  .point-warn { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; background: #FFF4D6; border: 3px solid var(--gold); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; color: #4A3506; font-size: 19px; font-weight: 800; line-height: 1.4; }
+  .point-warn svg { width: 28px; height: 28px; flex: none; }
+  .point-warn span { flex: 1 1 240px; }
+  .point-warn .btn { min-height: 56px; font-size: 18px; padding: 8px 16px; flex: none; }
+
+  .cmp-viewbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; margin: 2px 0 12px; }
+  .cmp-viewseg { display: inline-flex; background: var(--sage-soft); border: 2px solid var(--sage-line); border-radius: 14px; padding: 4px; gap: 4px; }
+  .cmp-viewseg .seg-btn { min-height: 56px; padding: 6px 18px; font-size: 19px; }
+  @media (max-width: 640px) { .cmp-viewseg .seg-btn { font-size: 17px; padding: 6px 10px; } }
+  .cmp-slider-wrap { max-width: 760px; margin: 0 auto; }
+  .cmp-slider { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 68vh; border-radius: 16px; overflow: hidden; background: #1C2723; border: 2px solid var(--sage-line); touch-action: none; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+  .cmp-slider canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+  .cmp-slider .layer-after { clip-path: inset(0 0 0 50%); }
+  .cmp-slider-divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 0; border-left: 4px solid #FFFDF6; box-shadow: 0 0 0 2px rgba(16,34,28,.55); pointer-events: none; }
+  .cmp-slider-knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; border-radius: 50%; background: #FFFDF6; color: #223C35; border: 3px solid var(--gold); display: grid; place-items: center; font-size: 24px; font-weight: 900; box-shadow: 0 4px 14px rgba(0,0,0,.4); pointer-events: none; }
+  .cmp-slider-label { position: absolute; top: 12px; padding: 6px 14px; border-radius: 999px; font-size: 18px; font-weight: 900; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,.35); line-height: 1.35; }
+  .cmp-slider-label.before { left: 12px; background: var(--sage); color: #fff; border: 2px solid #fff; }
+  .cmp-slider-label.after { right: 12px; background: var(--gold); color: #1F2A26; border: 2px solid #fff; }
+  .cmp-slider-range { width: 100%; height: 48px; margin-top: 8px; accent-color: var(--sage); }
+  .cmp-slider-hint { text-align: center; font-size: 16px; color: var(--ink-2); font-weight: 600; margin: 4px 0 0; }
+
+  .report-compare-callout { margin-top: 12px; background: #FFFDF4; border: 3px solid var(--gold); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .report-compare-callout p { margin: 0; font-size: 18px; font-weight: 800; color: #4A3506; line-height: 1.45; }
+  .report-compare-callout .btn { width: 100%; min-height: 60px; font-size: 20px; }
 </style>
 </head>
 <body data-tab="before" data-mode="front">
@@ -302,10 +366,10 @@
 
     <div class="mode-row">
       <div class="seg seg-mode" role="tablist" aria-label="측정 자세 선택">
-        <button class="mode-btn active" id="modeFront" role="tab" aria-selected="true"><b>정면 서기</b><small>턱·입선 포함</small></button>
-        <button class="mode-btn" id="modeSide" role="tab" aria-selected="false"><b>측면 서기</b><small>옆모습 정렬</small></button>
-        <button class="mode-btn" id="modeFlexion" role="tab" aria-selected="false"><b>전방 굴곡</b><small>서서 숙이기</small></button>
-        <button class="mode-btn" id="modeExtension" role="tab" aria-selected="false"><b>후방 신전</b><small>서서 뒤로 젖히기</small></button>
+        <button class="mode-btn active" id="modeFront" role="tab" aria-selected="true"><b>정면 서기</b><small>턱·입선 포함</small><span class="mode-count" id="cntFront">0/2</span></button>
+        <button class="mode-btn" id="modeSide" role="tab" aria-selected="false"><b>측면 서기</b><small>옆모습 정렬</small><span class="mode-count" id="cntSide">0/2</span></button>
+        <button class="mode-btn" id="modeFlexion" role="tab" aria-selected="false"><b>전방 굴곡</b><small>서서 숙이기</small><span class="mode-count" id="cntFlexion">0/2</span></button>
+        <button class="mode-btn" id="modeExtension" role="tab" aria-selected="false"><b>후방 신전</b><small>서서 뒤로 젖히기</small><span class="mode-count" id="cntExtension">0/2</span></button>
       </div>
     </div>
 
@@ -325,6 +389,54 @@
       <button class="chip-toggle" id="btnSingle" type="button" aria-pressed="false" title="수련 전·후 비교 없이 사진 한 장만 볼 때">한 장만 체크</button>
       <p class="tip" id="uploadTip"></p>
     </div>
+
+    <!-- v2.2: 전·후 비교 탭에서도 탭 이동 없이 바로 넣는 한 화면 2칸 카드 -->
+    <div class="cmp-upload" id="compareUpload" hidden aria-label="전·후 비교 사진 넣기">
+      <div class="cmp-upload-card before" id="cmpCardBefore" data-side="before">
+        <div class="cmp-upload-head">
+          <span class="cmp-upload-title">수련 전</span>
+          <span class="cmp-upload-state off" id="cmpStateBefore">사진 없음</span>
+        </div>
+        <div class="cmp-upload-thumb" id="cmpThumbBefore">
+          <canvas id="cmpUpBefore" hidden aria-label="수련 전 사진 미리보기"></canvas>
+          <div class="cmp-upload-empty" id="cmpEmptyBefore">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 15.5l-5-5-8 8"/></svg>
+            <span>사진이 아직 없어요.<br>아래 <b>카메라</b> 또는 <b>앨범</b>으로 바로 넣어 주세요.</span>
+          </div>
+        </div>
+        <div class="cmp-upload-btns">
+          <button class="btn btn-primary" id="cmpCamBefore" type="button">카메라</button>
+          <button class="btn btn-secondary" id="cmpAlbBefore" type="button">앨범</button>
+        </div>
+        <button class="btn btn-secondary cmp-upload-edit" id="cmpEditBefore" type="button" hidden>수련 전 점 조정</button>
+        <div class="cmp-upload-status" id="cmpStatusBefore"></div>
+      </div>
+      <div class="cmp-upload-card after" id="cmpCardAfter" data-side="after">
+        <div class="cmp-upload-head">
+          <span class="cmp-upload-title">수련 후</span>
+          <span class="cmp-upload-state off" id="cmpStateAfter">사진 없음</span>
+        </div>
+        <div class="cmp-upload-thumb" id="cmpThumbAfter">
+          <canvas id="cmpUpAfter" hidden aria-label="수련 후 사진 미리보기"></canvas>
+          <div class="cmp-upload-empty" id="cmpEmptyAfter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 15.5l-5-5-8 8"/></svg>
+            <span>사진이 아직 없어요.<br>아래 <b>카메라</b> 또는 <b>앨범</b>으로 바로 넣어 주세요.</span>
+          </div>
+        </div>
+        <div class="cmp-upload-btns">
+          <button class="btn btn-primary" id="cmpCamAfter" type="button">카메라</button>
+          <button class="btn btn-secondary" id="cmpAlbAfter" type="button">앨범</button>
+        </div>
+        <button class="btn btn-secondary cmp-upload-edit" id="cmpEditAfter" type="button" hidden>수련 후 점 조정</button>
+        <div class="cmp-upload-status" id="cmpStatusAfter"></div>
+      </div>
+    </div>
+
+    <div class="quick-compare" id="quickCompare" hidden>
+      <button class="btn btn-primary" id="btnGoCompare" type="button">전·후 비교로 가기</button>
+      <span class="quick-compare-note" id="quickCompareNote"></span>
+    </div>
+
     <p class="compare-note" id="compareNote" hidden></p>
   </section>
 
@@ -343,6 +455,10 @@
       <div class="place-banner" id="placeBanner" hidden>
         <span id="placeText"></span>
         <button class="btn btn-ghost" id="btnUndoPoint" type="button">되돌리기</button>
+      </div>
+      <div class="point-warn" id="stageWarn" hidden role="status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5L22 20H2L12 3.5z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.3" r="0.6" fill="currentColor"/></svg>
+        <span id="stageWarnText"></span>
       </div>
       <div class="stage-wrap" id="stageWrap">
         <canvas id="mainCanvas" hidden aria-label="관절 점 분석 그림"></canvas>
@@ -398,14 +514,27 @@
         </div>
 
         <div id="comparePanel" hidden>
+          <div class="point-warn" id="cmpWarn" hidden role="status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5L22 20H2L12 3.5z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.3" r="0.6" fill="currentColor"/></svg>
+            <span id="cmpWarnText"></span>
+            <button class="btn btn-secondary" id="cmpWarnEditBefore" type="button" hidden>수련 전 점 조정</button>
+            <button class="btn btn-secondary" id="cmpWarnEditAfter" type="button" hidden>수련 후 점 조정</button>
+          </div>
           <div class="cmp-empty" id="compareEmpty" hidden>
             <p id="compareEmptyText">전·후 비교를 보려면 수련 전·수련 후 사진이 모두 필요합니다.</p>
-            <button class="btn btn-secondary" id="btnGoBefore" type="button">수련 전 사진 넣기</button>
-            <button class="btn btn-secondary" id="btnGoAfter" type="button">수련 후 사진 넣기</button>
+            <button class="btn btn-secondary" id="btnGoBefore" type="button">수련 전 화면 열기</button>
+            <button class="btn btn-secondary" id="btnGoAfter" type="button">수련 후 화면 열기</button>
           </div>
           <div id="compareBody" hidden>
+            <div class="cmp-viewbar">
+              <div class="seg cmp-viewseg" role="tablist" aria-label="비교 보기 방식">
+                <button class="seg-btn active" id="viewSide" type="button" role="tab" aria-selected="true" aria-pressed="true">나란히</button>
+                <button class="seg-btn" id="viewSlider" type="button" role="tab" aria-selected="false" aria-pressed="false">겹쳐보기 슬라이더</button>
+              </div>
+              <span class="ctx" id="cmpViewHint"></span>
+            </div>
             <div class="cmp-summary" id="cmpSummary"></div>
-            <div class="cmp-grid">
+            <div class="cmp-grid" id="cmpGrid">
               <figure>
                 <figcaption>수련 전</figcaption>
                 <canvas id="cmpBefore" aria-label="수련 전 분석 그림"></canvas>
@@ -414,6 +543,18 @@
                 <figcaption>수련 후</figcaption>
                 <canvas id="cmpAfter" aria-label="수련 후 분석 그림"></canvas>
               </figure>
+            </div>
+            <div class="cmp-slider-wrap" id="cmpSliderWrap" hidden>
+              <div class="cmp-slider" id="cmpSlider" role="slider" aria-label="겹쳐보기 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+                <canvas id="slBefore" aria-label="수련 전 겹쳐보기 그림"></canvas>
+                <canvas id="slAfter" class="layer-after" aria-label="수련 후 겹쳐보기 그림"></canvas>
+                <div class="cmp-slider-label before" aria-hidden="true">수련 전</div>
+                <div class="cmp-slider-label after" aria-hidden="true">수련 후</div>
+                <div class="cmp-slider-divider" id="slDivider" aria-hidden="true"></div>
+                <div class="cmp-slider-knob" id="slKnob" aria-hidden="true">↔</div>
+              </div>
+              <input class="cmp-slider-range" id="slRange" type="range" min="0" max="100" value="50" aria-label="겹쳐보기 드래그 위치">
+              <p class="cmp-slider-hint">손가락으로 사진을 좌우로 끌어 ‘수련 전’과 ‘수련 후’를 겹쳐 보세요.</p>
             </div>
             <div class="cmp-table-wrap">
               <table class="cmp-table" id="cmpTable">
@@ -439,6 +580,10 @@
           리포트 이미지 저장 (PNG)
         </button>
         <p class="report-hint" id="reportHint"></p>
+        <div class="report-compare-callout" id="reportCompareCallout" hidden>
+          <p id="reportCalloutText"></p>
+          <button class="btn btn-primary" id="btnReportCompare" type="button">전·후 비교 리포트 저장하기</button>
+        </div>
         <div class="report-preview" id="reportPreview" hidden>
           <h3>저장된 리포트 미리보기</h3>
           <img id="reportImg" alt="움직임 체크 리포트 미리보기">
@@ -471,6 +616,7 @@
   const MP_MODEL = 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
   const FONT_STACK = '"Pretendard","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
   const DISCLAIMER = '본 결과는 움직임명상 수련 전·후 변화를 살피기 위한 참고 자료이며, 의학적 진단·치료를 대신하지 않습니다.';
+  const POINT_WARN_TEXT = '골반·다리 점이 실제 위치와 달라 보여요. 손가락으로 점만 살짝 옮겨 주세요.';
 
   const FRONT_KEYS = ['earL', 'earR', 'shL', 'shR', 'hipL', 'hipR', 'kneeL', 'kneeR', 'ankL', 'ankR'];
   const FRONT_EXTRA = ['elbL', 'elbR', 'wrL', 'wrR'];
@@ -566,7 +712,10 @@
     drag: null,             // { key }
     alertMsg: '',
     reportUrl: null,
-    defaultFaceDir: 'right'
+    defaultFaceDir: 'right',
+    compareView: 'side',    // side(나란히) | slider(겹쳐보기 슬라이더)
+    sliderPos: 50,          // 겹쳐보기 슬라이더 위치 (%)
+    pendingUpload: null     // 비교 카드에서 누른 칸 ('before' | 'after')
   };
   const ai = { status: 'idle', landmarker: null, delegate: null, promise: null, error: null };
 
@@ -695,7 +844,7 @@
      사진 읽기 → 슬롯 만들기
   ============================================================ */
   const MAX_SIDE = 1400;
-  function makeSlot(source, fileName) {
+  function makeSlot(source, fileName, mode) {
     const w = source.width || source.naturalWidth || 1;
     const h = source.height || source.naturalHeight || 1;
     const sc = Math.min(1, MAX_SIDE / Math.max(w, h));
@@ -709,7 +858,7 @@
     if (source && typeof source.close === 'function') { try { source.close(); } catch (e) {} }
     return {
       canvas: c, width: cw, height: ch,
-      mode: state.mode,
+      mode: mode || state.mode,
       points: {},
       lms: null,
       fileName: fileName || '',
@@ -736,7 +885,10 @@
   async function handleFile(file) {
     if (!file) return;
     if (file.type && !file.type.startsWith('image/')) { toast('사진(이미지) 파일을 골라 주세요.'); return; }
-    if (state.tab === 'compare') { toast('수련 전 또는 수련 후 탭에서 사진을 넣어 주세요.'); return; }
+    const fromCompare = state.tab === 'compare';
+    const targetTab = fromCompare ? (state.pendingUpload || 'before') : state.tab;
+    const targetMode = state.mode;
+    state.pendingUpload = null;
     const seq = ++loadSeq;
     let src = null;
     try {
@@ -750,25 +902,56 @@
     }
     if (seq !== loadSeq) { if (src && src.close) try { src.close(); } catch (e) {} return; }
 
-    const slot = makeSlot(src, file.name);
-    state.slots[state.tab][state.mode] = slot;
+    const slot = makeSlot(src, file.name, targetMode);
+    state.slots[targetTab][targetMode] = slot;
     state.placing = null;
     state.drag = null;
     state.alertMsg = '';
     render();
-    await photoFlow(slot);
+    await photoFlow(slot, targetTab);
+    if (fromCompare) { renderCompareUpload(); renderCompare(); renderBadges(); }
+    else maybeAutoGoCompare(targetTab);
   }
 
-  async function photoFlow(slot) {
+  // 같은 자세의 수련 전·후 두 장이 막 모두 채워진 순간에만 한 번, 전·후 비교 화면으로 옮겨 준다.
+  function maybeAutoGoCompare(uploadedTab) {
+    if (state.singleMode) return;
+    if (state.tab !== 'before' && state.tab !== 'after') return;
+    if (state.tab !== uploadedTab) return;
+    if (state.placing) return;
+    const b = state.slots.before[state.mode], a = state.slots.after[state.mode];
+    if (!b || !a) return;
+    state.tab = 'compare';
+    state.placing = null;
+    state.drag = null;
+    state.alertMsg = '';
+    render();
+    toast('두 장이 모두 준비됐어요! 전·후 비교 화면으로 이동했어요.');
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  // 비교 화면에서 오프라인으로 사진을 넣으면, 점을 직접 찍을 수 있도록 해당 탭으로 옮겨 준다.
+  function switchForManual(tTab) {
+    if (state.tab !== 'compare') return;
+    state.tab = (tTab === 'after') ? 'after' : 'before';
+    state.placing = null;
+    state.drag = null;
+    state.alertMsg = '';
+    render();
+    toast('인터넷 연결이 없어 손가락으로 점 찍기로 이어집니다.');
+  }
+
+  async function photoFlow(slot, targetTab) {
+    const tTab = targetTab || (state.tab === 'compare' ? 'before' : state.tab);
     slot.ai = 'waiting';
     updateStageOnly();
     if (ai.status === 'idle' && !ai.promise) loadAI();
     if (ai.status === 'ready' && ai.landmarker) { await detectSlot(slot); return; }
-    if (ai.status === 'offline') { fallbackToManual(slot, true); return; }
+    if (ai.status === 'offline') { switchForManual(tTab); fallbackToManual(slot, true); return; }
     const ok = await waitForAI(18000);
     if (!slotExists(slot)) return;
     if (ok && ai.landmarker) { await detectSlot(slot); return; }
-    if (ai.status === 'offline' || slot.ai === 'waiting') fallbackToManual(slot, ai.status === 'offline');
+    if (ai.status === 'offline' || slot.ai === 'waiting') { switchForManual(tTab); fallbackToManual(slot, ai.status === 'offline'); }
   }
 
   function fallbackToManual(slot, offline) {
@@ -1399,6 +1582,9 @@
     };
     const seg = (x1, y1, x2, y2, color, width, dash) => line({ x: x1, y: y1 }, { x: x2, y: y2 }, color, width, dash);
     const placedRects = [];
+    if (Array.isArray(opts.reserveRects)) {
+      for (const r of opts.reserveRects) placedRects.push({ x: r.x * W, y: r.y * H, w: r.w * W, h: r.h * H });
+    }
     const pill = (text, x, y, o) => {
       o = o || {};
       const fs = o.fontSize || fontSize;
@@ -1407,21 +1593,46 @@
       const padX = fs * 0.5, padY = fs * 0.26;
       const tw = ctx.measureText(text).width;
       const w = tw + padX * 2, h = fs + padY * 2;
+      const minX = 6, maxX = Math.max(6, W - w - 6), minY = 6, maxY = Math.max(6, H - h - 6);
+      const clampX = (v) => Math.max(minX, Math.min(maxX, v));
+      const clampY = (v) => Math.max(minY, Math.min(maxY, v));
       let bx = x - w / 2;
       if (o.align === 'left') bx = x;
       else if (o.align === 'right') bx = x - w;
-      bx = Math.max(6, Math.min(W - w - 6, bx));
-      let by = y - h / 2;
-      // 라벨이 서로 겹치면 위·아래로 비켜서 배치
-      const hitAt = (yy) => placedRects.some(r => !(bx + w + 4 < r.x || bx > r.x + r.w + 4 || yy + h + 4 < r.y || yy > r.y + r.h + 4));
-      const steps = [0, -1.16, 1.16, -2.32, 2.32, -3.48, 3.48];
-      let chosen = null;
-      for (const st of steps) {
-        const yy = Math.max(6, Math.min(H - h - 6, by + st * h));
-        if (!hitAt(yy)) { chosen = yy; break; }
+      bx = clampX(bx);
+      const baseY = clampY(y - h / 2);
+      const hitAt = (xx, yy) => placedRects.some(r => !(xx + w + 6 < r.x || xx > r.x + r.w + 6 || yy + h + 6 < r.y || yy > r.y + r.h + 6));
+      // v2.2: 말풍선이 서로 겹치지 않도록 세로로 비켜 배치한다 (위·아래 번갈아 탐색, 자리가 없으면 옆 말풍선 아래·위로 쌓기)
+      let by = null;
+      if (!hitAt(bx, baseY)) by = baseY;
+      if (by == null) {
+        const step = h + 8;
+        for (let k = 1; k <= 18 && by == null; k++) {
+          for (const sgn of [-1, 1]) {
+            const cy = clampY(baseY + sgn * k * step);
+            if (!hitAt(bx, cy)) { by = cy; break; }
+          }
+        }
       }
-      if (chosen == null) chosen = Math.max(6, Math.min(H - h - 6, by));
-      by = chosen;
+      if (by == null) {
+        const colliders = placedRects.filter(r => !(bx + w + 6 < r.x || bx > r.x + r.w + 6));
+        for (const pass of ['below', 'above']) {
+          for (const r of colliders) {
+            const cy = pass === 'below' ? r.y + r.h + 8 : r.y - h - 8;
+            if (cy < minY || cy > maxY) continue;
+            if (!hitAt(bx, cy)) { by = cy; break; }
+          }
+          if (by != null) break;
+        }
+        if (by == null) {
+          let bottomMost = minY;
+          for (const r of colliders) bottomMost = Math.max(bottomMost, r.y + r.h + 8);
+          let topMost = maxY;
+          for (const r of colliders) topMost = Math.min(topMost, r.y - h - 8);
+          by = bottomMost <= maxY ? bottomMost : (topMost >= minY ? topMost : baseY);
+        }
+        by = clampY(by);
+      }
       placedRects.push({ x: bx, y: by, w: w, h: h });
       ctx.beginPath();
       if (ctx.roundRect) ctx.roundRect(bx, by, w, h, h * 0.36); else ctx.rect(bx, by, w, h);
@@ -1740,7 +1951,6 @@
     document.body.dataset.tab = state.tab;
     document.body.dataset.mode = state.mode;
 
-    $('tabBefore').textContent = state.singleMode ? '지금 체크' : '수련 전';
     $('tabAfter').hidden = state.singleMode;
     $('tabCompare').hidden = state.singleMode;
     for (const id of ['tabBefore', 'tabAfter', 'tabCompare']) {
@@ -1763,15 +1973,17 @@
 
     const isCompare = state.tab === 'compare';
     $('uploadRow').hidden = isCompare;
+    $('compareUpload').hidden = !isCompare || state.singleMode;
     $('compareNote').hidden = !isCompare;
     $('compareNote').textContent = state.singleMode ? '' :
-      ('전·후 비교는 ‘' + modeName + '’ 사진 두 장으로 합니다. [수련 전] 탭과 [수련 후] 탭에서 각각 사진을 넣어 주세요.');
+      ('전·후 비교는 ‘' + modeName + '’ 사진 두 장으로 합니다. 위의 두 칸에 카메라·앨범으로 바로 넣거나, 넣어 둔 사진은 [점 조정]으로 손볼 수 있어요.');
 
     if (isCompare) {
       $('resultTitle').textContent = '전·후 비교';
       $('resultCtx').textContent = modeName;
       $('singlePanel').hidden = true;
       $('comparePanel').hidden = false;
+      renderCompareUpload();
       renderCompare();
       $('reportHint').textContent = '‘' + modeName + '’ 수련 전·후 비교가 담긴 한 장의 PNG 리포트가 만들어집니다.';
     } else {
@@ -1788,18 +2000,142 @@
       }[state.mode];
       renderStage();
       renderMetrics(state.slots[state.tab][state.mode]);
-      $('reportHint').textContent = '현재 화면(' + label + ' · ' + modeName + ') 기준으로 한 장의 PNG 리포트가 만들어집니다.';
+      const bothReady = !state.singleMode && !!state.slots.before[state.mode] && !!state.slots.after[state.mode];
+      $('reportHint').textContent = bothReady
+        ? '지금 저장하면 ‘' + label + ' · ' + modeName + '’ 한 장만 담깁니다. 두 장을 함께 담으려면 아래 [전·후 비교 리포트 저장하기]를 눌러 주세요.'
+        : '현재 화면(' + label + ' · ' + modeName + ') 기준으로 한 장의 PNG 리포트가 만들어집니다.';
     }
+    renderBadges();
   }
 
   function updateStageOnly() {
-    if (state.tab === 'compare') return;
+    if (state.tab === 'compare') { renderCompareUpload(); return; }
     renderStage();
   }
   function updateAll() {
-    if (state.tab === 'compare') { renderCompare(); return; }
+    if (state.tab === 'compare') { renderCompareUpload(); renderCompare(); renderBadges(); return; }
     renderStage();
     renderMetrics(state.slots[state.tab][state.mode]);
+    renderBadges();
+  }
+
+  /* ============================================================
+     v2.2: 진행 배지 · 비교 카드 · 점 엇나감 경고
+  ============================================================ */
+  function slotCount(mode) {
+    let n = 0;
+    if (state.slots.before[mode]) n++;
+    if (state.slots.after[mode]) n++;
+    return n;
+  }
+
+  function renderBadges() {
+    const hasB = !!state.slots.before[state.mode];
+    const hasA = !!state.slots.after[state.mode];
+    const bLabel = state.singleMode ? '지금 체크' : '수련 전';
+    $('tabBefore').innerHTML = esc(bLabel) + ((state.singleMode || !hasB) ? '' : ' <span class="tab-badge" aria-label="사진 있음">✓</span>');
+    $('tabAfter').innerHTML = '수련 후' + (hasA ? ' <span class="tab-badge" aria-label="사진 있음">✓</span>' : '');
+    for (const m of MODE_ORDER) {
+      const el = $('mode' + m.charAt(0).toUpperCase() + m.slice(1));
+      const cnt = el ? el.querySelector('.mode-count') : null;
+      if (!cnt) continue;
+      if (state.singleMode) {
+        cnt.textContent = state.slots.before[m] ? '✓' : '0/1';
+        cnt.classList.toggle('full', !!state.slots.before[m]);
+        cnt.classList.toggle('zero', !state.slots.before[m]);
+      } else {
+        const n = slotCount(m);
+        cnt.textContent = n + '/2';
+        cnt.classList.toggle('full', n === 2);
+        cnt.classList.toggle('zero', n === 0);
+      }
+    }
+    const isCompare = state.tab === 'compare';
+    const q = $('quickCompare');
+    q.hidden = isCompare || state.singleMode;
+    if (!q.hidden) {
+      const n = slotCount(state.mode);
+      const other = state.tab === 'before' ? '수련 후' : '수련 전';
+      $('quickCompareNote').textContent = n === 2
+        ? '두 장이 모두 준비됐어요. [전·후 비교]에서 나란히·겹쳐 보기로 바로 확인하세요.'
+        : (n === 1
+          ? '한 장 준비됨(' + n + '/2) · ' + other + ' 사진을 넣으면 바로 비교 화면으로 이동합니다.'
+          : '전·후 비교 화면에서 카메라·앨범으로 두 장을 한 번에 넣을 수도 있어요.');
+    }
+    const call = $('reportCompareCallout');
+    const both = hasB && hasA && !state.singleMode;
+    call.hidden = isCompare || !both;
+    if (!call.hidden) $('reportCalloutText').textContent = '수련 전·후 두 장이 모두 준비됐어요. 한 장씩 따로 저장하지 않고, 두 장을 나란히 담은 [전·후 비교 리포트] 한 장으로 저장할 수 있어요.';
+  }
+
+  function uploadStatusText(slot) {
+    if (!slot) return '';
+    if (slot.ai === 'waiting') return 'AI를 준비하고 있습니다…';
+    if (slot.ai === 'running') return 'AI가 관절을 찾고 있습니다…';
+    if (slot.ai === 'done') return 'AI 관절 인식 완료 · [점 조정]으로 살짝 다듬을 수 있어요.';
+    if (slot.ai === 'manual') return '직접 찍은 점으로 계산했습니다.';
+    if (slot.ai === 'none') return '점이 아직 없어요. [점 조정]을 눌러 직접 찍어 주세요.';
+    return '';
+  }
+
+  function renderCompareUpload() {
+    const mode = state.mode;
+    for (const side of ['before', 'after']) {
+      const cap = side === 'before' ? 'Before' : 'After';
+      const slot = state.slots[side][mode];
+      const card = $('cmpCard' + cap);
+      const cv = $('cmpUp' + cap), empty = $('cmpEmpty' + cap), st = $('cmpState' + cap);
+      const edit = $('cmpEdit' + cap), statusEl = $('cmpStatus' + cap);
+      card.classList.toggle('has', !!slot);
+      if (slot) {
+        empty.hidden = true; cv.hidden = false;
+        drawView(cv, slot, { showGrid: state.showGrid, showHoriz: state.showHoriz, noLabels: true });
+        st.textContent = '사진 있음 ✓'; st.className = 'cmp-upload-state on';
+        edit.hidden = false;
+        edit.textContent = (side === 'before' ? '수련 전' : '수련 후') + ' 점 조정';
+        statusEl.textContent = uploadStatusText(slot);
+      } else {
+        empty.hidden = false; cv.hidden = true;
+        st.textContent = '사진 없음'; st.className = 'cmp-upload-state off';
+        edit.hidden = true;
+        statusEl.textContent = '';
+      }
+    }
+  }
+
+  // 정면 서기에서 관절 점이 실제 위치와 크게 어긋난 경우를 찾아 안내한다. (참고용 자가 점검)
+  function slotWarnings(slot) {
+    const out = [];
+    if (!slot) return out;
+    if ((slot.mode || 'front') !== 'front') return out;
+    const p = slot.points || {};
+    if (FRONT_KEYS.filter(k => p[k]).length < FRONT_KEYS.length) return out;
+    const ms = frontMetrics(slot);
+    const get = (id) => { const m = ms.find(x => x.id === id); return (m && m.value != null) ? m.value : null; };
+    const shT = get('shoulderTilt');
+    if (shT != null && shT > 20) out.push('어깨 높이 기울기 ' + shT.toFixed(1) + '°');
+    const hipT = get('hipTilt');
+    if (hipT != null && hipT > 20) out.push('골반 높이 기울기 ' + hipT.toFixed(1) + '°');
+    const kL = get('kneeLAlign'), kR = get('kneeRAlign');
+    if (kL != null && kL > 30) out.push('사진 왼쪽 다리 정렬 ' + kL.toFixed(1) + '°');
+    if (kR != null && kR > 30) out.push('사진 오른쪽 다리 정렬 ' + kR.toFixed(1) + '°');
+    const inv = (a, b) => (p[a] && p[b] && p[a].x > p[b].x + 0.01);
+    if (inv('hipL', 'hipR') || inv('kneeL', 'kneeR') || inv('ankL', 'ankR')) out.push('좌우 다리 점이 뒤바뀐 곳이 있어요');
+    if (p.shL && p.shR) {
+      const shW = Math.abs(p.shR.x - p.shL.x);
+      if (shW > 0.03) {
+        const asym = (a, b, label) => {
+          if (!p[a] || !p[b]) return;
+          const w = Math.abs(p[b].x - p[a].x);
+          if (w < shW * 0.28) out.push(label + ' 좌우 간격이 어깨너비보다 너무 좁아요');
+          else if (w > shW * 2.4) out.push(label + ' 좌우 간격이 어깨너비보다 너무 넓어요');
+        };
+        asym('hipL', 'hipR', '골반');
+        asym('kneeL', 'kneeR', '무릎');
+        asym('ankL', 'ankR', '발목');
+      }
+    }
+    return out;
   }
 
   function stageStatusText(slot) {
@@ -1847,6 +2183,7 @@
 
     if (!slot) {
       cv.hidden = true; empty.hidden = false; tools.hidden = true; banner.hidden = true;
+      $('stageWarn').hidden = true;
       $('faceDirRow').hidden = true;
       $('btnMouth').hidden = true;
       $('stageStatus').textContent = '';
@@ -1869,6 +2206,9 @@
     }
     $('btnMouth').hidden = state.mode !== 'front';
     $('btnMouth').textContent = (slot.points.moL && slot.points.moR) ? '입·턱 다시 찍기' : '입·턱 점 찍기';
+    const warns = slotWarnings(slot);
+    $('stageWarn').hidden = !warns.length || !!state.placing;
+    if (warns.length) $('stageWarnText').textContent = POINT_WARN_TEXT + ' (' + warns.join(' · ') + ')';
     $('stageStatus').textContent = stageStatusText(slot);
   }
 
@@ -1916,11 +2256,35 @@
     list.innerHTML = html;
   }
 
+  function applySliderPos() {
+    const p = clamp(state.sliderPos, 0, 100);
+    const after = $('slAfter'), div = $('slDivider'), knob = $('slKnob'), range = $('slRange'), box = $('cmpSlider');
+    if (after) after.style.clipPath = 'inset(0 0 0 ' + p.toFixed(2) + '%)';
+    if (div) div.style.left = p.toFixed(2) + '%';
+    if (knob) knob.style.left = p.toFixed(2) + '%';
+    if (range && Math.abs(Number(range.value) - p) > 0.5) range.value = String(Math.round(p));
+    if (box) box.setAttribute('aria-valuenow', String(Math.round(p)));
+  }
+
   function renderCompare() {
     const b = state.slots.before[state.mode], a = state.slots.after[state.mode];
     const empty = $('compareEmpty'), body = $('compareBody');
     const modeName = MODES[state.mode].name;
     const isPose = state.mode === 'flexion' || state.mode === 'extension';
+
+    // 점이 크게 어긋난 사진이 있으면 비교 화면에서도 바로 경고 + 점 조정으로 연결
+    const wb = slotWarnings(b), wa = slotWarnings(a);
+    const hasWarn = wb.length > 0 || wa.length > 0;
+    $('cmpWarn').hidden = !hasWarn;
+    if (hasWarn) {
+      const parts = [];
+      if (wb.length) parts.push('수련 전 — ' + wb.join(', '));
+      if (wa.length) parts.push('수련 후 — ' + wa.join(', '));
+      $('cmpWarnText').textContent = POINT_WARN_TEXT + ' (' + parts.join(' / ') + ')';
+      $('cmpWarnEditBefore').hidden = wb.length === 0;
+      $('cmpWarnEditAfter').hidden = wa.length === 0;
+    }
+
     $('cmpFootnote').textContent = isPose
       ? '변화(Δ)는 ‘수련 후 − 수련 전’입니다. ' + (state.mode === 'flexion'
           ? '상체 굴곡 각도·손끝 도달 비율은 클수록 깊이 숙여진 상태입니다.'
@@ -1928,14 +2292,34 @@
       : '변화(Δ)는 기울기·편위의 크기를 ‘수련 후 − 수련 전’으로 계산합니다. 줄어들면 균형이 고르게 된 쪽입니다. 편위(%)의 변화는 %p로 표시합니다.';
     if (!b || !a) {
       empty.hidden = false; body.hidden = true;
-      if (!b && !a) $('compareEmptyText').textContent = '‘' + modeName + '’ 전·후 비교를 보려면 수련 전·수련 후 사진이 모두 필요합니다.';
-      else if (!b) $('compareEmptyText').textContent = '‘' + modeName + '’ 수련 전 사진이 아직 없습니다. [수련 전] 탭에서 사진을 넣어 주세요.';
-      else $('compareEmptyText').textContent = '‘' + modeName + '’ 수련 후 사진이 아직 없습니다. [수련 후] 탭에서 사진을 넣어 주세요.';
+      if (!b && !a) $('compareEmptyText').textContent = '‘' + modeName + '’ 전·후 비교를 보려면 위의 수련 전·수련 후 칸에 사진 두 장을 넣어 주세요.';
+      else if (!b) $('compareEmptyText').textContent = '‘' + modeName + '’ 수련 전 사진이 아직 없습니다. 위의 [수련 전] 칸에서 바로 넣어 주세요.';
+      else $('compareEmptyText').textContent = '‘' + modeName + '’ 수련 후 사진이 아직 없습니다. 위의 [수련 후] 칸에서 바로 넣어 주세요.';
       return;
     }
     empty.hidden = true; body.hidden = false;
     drawView($('cmpBefore'), b, { showGrid: state.showGrid, showHoriz: state.showHoriz, noLabels: true });
     drawView($('cmpAfter'), a, { showGrid: state.showGrid, showHoriz: state.showHoriz, noLabels: true });
+
+    // 나란히 / 겹쳐보기 슬라이더 보기 전환
+    const isSlider = state.compareView === 'slider';
+    $('cmpGrid').hidden = isSlider;
+    $('cmpSliderWrap').hidden = !isSlider;
+    for (const id of ['viewSide', 'viewSlider']) {
+      const el = $(id);
+      const on = (id === 'viewSlider') === isSlider;
+      el.classList.toggle('active', on);
+      el.setAttribute('aria-selected', on ? 'true' : 'false');
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    $('cmpViewHint').textContent = isSlider
+      ? '손가락으로 사진을 좌우로 끌어 겹쳐 보세요.'
+      : '두 사진을 나란히 놓고 수치를 비교합니다.';
+    if (isSlider) {
+      drawView($('slBefore'), b, { showGrid: state.showGrid, showHoriz: state.showHoriz, noLabels: true });
+      drawView($('slAfter'), a, { showGrid: state.showGrid, showHoriz: state.showHoriz, noLabels: true });
+      applySliderPos();
+    }
 
     const bm = computeMetrics(b), am = computeMetrics(a);
     const rows = buildCompareRows(bm, am);
@@ -2039,7 +2423,7 @@
     ctx.restore();
     return { w: w, h: h };
   }
-  function fitDrawSlot(ctx, slot, boxX, boxY, boxW, boxH, radius) {
+  function fitDrawSlot(ctx, slot, boxX, boxY, boxW, boxH, radius, reserveRects) {
     const sc = Math.min(boxW / slot.width, boxH / slot.height);
     const dw = slot.width * sc, dh = slot.height * sc;
     const dx = boxX + (boxW - dw) / 2, dy = boxY + (boxH - dh) / 2;
@@ -2048,7 +2432,7 @@
     ctx.clip();
     ctx.translate(dx, dy);
     ctx.scale(sc, sc);
-    drawImageAndOverlay(ctx, slot, { showGrid: state.showGrid, showHoriz: state.showHoriz });
+    drawImageAndOverlay(ctx, slot, { showGrid: state.showGrid, showHoriz: state.showHoriz, reserveRects: reserveRects || null });
     ctx.restore();
   }
 
@@ -2105,7 +2489,7 @@
     ctx.fillText('움직임명상 전·후 정렬 및 균형 비교', PAD, 121);
     ctx.fillStyle = '#C89B3C'; ctx.fillRect(PAD, 137, 72, 5);
     rptPill(ctx, '기기 내 처리 · 외부 전송 0', W - PAD, 30, { align: 'right', fontSize: 20, bg: 'rgba(255,255,255,0.10)', fg: '#FFFCF5', border: '#C89B3C' });
-    rptPill(ctx, (isCompare ? '수련 전·후 비교 리포트' : '한 장 체크 리포트') + ' · ' + modeText, W - PAD, 86, { align: 'right', fontSize: 20, bg: '#E7EEE9', fg: '#223C35', border: null });
+    rptPill(ctx, (isCompare ? '수련 전·후 비교 리포트' : (state.singleMode ? '한 장 체크 리포트' : singleLabel + ' 리포트')) + ' · ' + modeText, W - PAD, 86, { align: 'right', fontSize: 20, bg: '#E7EEE9', fg: '#223C35', border: null });
 
     // ---- 회원 정보
     let y = HDR + 6;
@@ -2135,7 +2519,7 @@
       [beforeSlot, afterSlot].forEach((slot, i) => {
         const cx = PAD + i * (cardW + gap);
         fillRR(ctx, cx, cy, cardW, cardH, 22, '#FFFFFF', '#C5D3CC', 3);
-        fitDrawSlot(ctx, slot, cx + 12, cy + 12, cardW - 24, cardH - 24, 12);
+        fitDrawSlot(ctx, slot, cx + 12, cy + 12, cardW - 24, cardH - 24, 12, [{ x: 0, y: 0, w: 0.24, h: 0.105 }]);
         rptPill(ctx, i === 0 ? '수련 전' : '수련 후', cx + 22, cy + 22, {
           fontSize: 26,
           bg: i === 0 ? '#2F5249' : '#C89B3C',
@@ -2232,7 +2616,7 @@
       const imgW = 740;
       const imgX = PAD + (CW - imgW) / 2;
       fillRR(ctx, imgX, cy, imgW, imgH, 22, '#FFFFFF', '#C5D3CC', 3);
-      fitDrawSlot(ctx, singleSlot, imgX + 12, cy + 12, imgW - 24, imgH - 24, 12);
+      fitDrawSlot(ctx, singleSlot, imgX + 12, cy + 12, imgW - 24, imgH - 24, 12, [{ x: 0, y: 0, w: 0.13, h: 0.095 }]);
       rptPill(ctx, singleLabel, imgX + 22, cy + 22, { fontSize: 26, bg: '#2F5249', fg: '#FFFFFF', border: '#FFFFFF' });
       cy += imgH + 24;
 
@@ -2347,6 +2731,19 @@
     }
   }
 
+  function scrollToCard(id) {
+    setTimeout(() => {
+      const el = $(id);
+      if (!el) return;
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    }, 60);
+  }
+  function setCompareView(v) {
+    state.compareView = (v === 'slider') ? 'slider' : 'side';
+    if (state.tab !== 'compare') setTab('compare');
+    else render();
+  }
+
   function bindEvents() {
     $('tabBefore').addEventListener('click', () => setTab('before'));
     $('tabAfter').addEventListener('click', () => setTab('after'));
@@ -2417,6 +2814,41 @@
     $('btnGoBefore').addEventListener('click', () => setTab('before'));
     $('btnGoAfter').addEventListener('click', () => setTab('after'));
 
+    // v2.2: 전·후 비교 한 화면 카드 (카메라·앨범·점 조정)
+    for (const [id, side] of [['cmpCamBefore', 'before'], ['cmpCamAfter', 'after']]) {
+      $(id).addEventListener('click', () => { state.pendingUpload = side; $('fileCamera').click(); });
+    }
+    for (const [id, side] of [['cmpAlbBefore', 'before'], ['cmpAlbAfter', 'after']]) {
+      $(id).addEventListener('click', () => { state.pendingUpload = side; $('fileAlbum').click(); });
+    }
+    $('cmpEditBefore').addEventListener('click', () => { setTab('before'); scrollToCard('stageCard'); });
+    $('cmpEditAfter').addEventListener('click', () => { setTab('after'); scrollToCard('stageCard'); });
+    $('cmpWarnEditBefore').addEventListener('click', () => { setTab('before'); scrollToCard('stageCard'); });
+    $('cmpWarnEditAfter').addEventListener('click', () => { setTab('after'); scrollToCard('stageCard'); });
+    $('btnGoCompare').addEventListener('click', () => setTab('compare'));
+    $('viewSide').addEventListener('click', () => setCompareView('side'));
+    $('viewSlider').addEventListener('click', () => setCompareView('slider'));
+    $('slRange').addEventListener('input', (e) => { state.sliderPos = Number(e.target.value); applySliderPos(); });
+    (function bindSliderDrag() {
+      const el = $('cmpSlider');
+      let dragging = false;
+      const fromEvt = (evt) => {
+        const r = el.getBoundingClientRect();
+        if (!r.width) return;
+        state.sliderPos = clamp((evt.clientX - r.left) / r.width * 100, 0, 100);
+        applySliderPos();
+      };
+      el.addEventListener('pointerdown', (evt) => { dragging = true; try { el.setPointerCapture(evt.pointerId); } catch (e) {} evt.preventDefault(); fromEvt(evt); });
+      el.addEventListener('pointermove', (evt) => { if (dragging) fromEvt(evt); });
+      const endDrag = () => { dragging = false; };
+      el.addEventListener('pointerup', endDrag);
+      el.addEventListener('pointercancel', endDrag);
+    })();
+    $('btnReportCompare').addEventListener('click', () => {
+      setTab('compare');
+      exportReport().catch(e => { console.warn(e); toast('리포트를 만들지 못했습니다. 다시 시도해 주세요.'); });
+    });
+
     $('btnReport').addEventListener('click', () => { exportReport().catch(e => { console.warn(e); toast('리포트를 만들지 못했습니다. 다시 시도해 주세요.'); }); });
 
     window.addEventListener('online', () => { if (ai.status === 'offline') loadAI(); });
@@ -2449,7 +2881,12 @@
     setFaceDir: setFaceDir,
     startPlacement: startPlacement,
     ensureChin: ensureChin,
-    deriveFromLms: deriveFromLms
+    deriveFromLms: deriveFromLms,
+    slotWarnings: slotWarnings,
+    renderBadges: renderBadges,
+    renderCompareUpload: renderCompareUpload,
+    applySliderPos: applySliderPos,
+    setCompareView: setCompareView
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
@@ -2457,7 +2894,29 @@
 })();
 </script>
 <script>
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+(function () {
+  if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return;
+  // 새 버전 반영: 한 번만 새로고침 (무한 새로고침 방지)
+  try { if (sessionStorage.getItem('wmc_sw_reloaded') === '1') sessionStorage.removeItem('wmc_sw_reloaded'); } catch (e) {}
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!hadController || reloading) return;
+    let looped = false;
+    try { looped = sessionStorage.getItem('wmc_sw_reloaded') === '1'; sessionStorage.setItem('wmc_sw_reloaded', '1'); } catch (e) {}
+    if (looped) return;
+    reloading = true;
+    const t = document.getElementById('toast');
+    if (t) { t.textContent = '새 버전이 준비됐어요. 화면을 새로고침합니다.'; t.classList.add('show'); }
+    setTimeout(function () { location.reload(); }, 700);
+  });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+    try { reg.update(); } catch (e) {}
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') { try { reg.update(); } catch (e) {} }
+    });
+  }).catch(function () {});
+})();
 </script>
 </body>
 </html>
