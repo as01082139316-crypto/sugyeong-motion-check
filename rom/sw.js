@@ -1,4 +1,4 @@
-/* 도수 치료 — ROM 측정 PWA Service Worker (v1)
+/* 도수 치료 — ROM 측정 PWA Service Worker (v2)
    - 이 파일은 /sugyeong-motion-check/rom/ 폴더 전용이라 scope도 이 폴더 안으로 한정됩니다.
    - 앱 셸(index.html, manifest.json, 아이콘)만 캐시합니다.
    - HTML(index.html, ./)과 페이지 이동(navigation)은 network-first:
@@ -6,7 +6,7 @@
    - MediaPipe CDN 등 외부 요청은 network-first로 그대로 통과시키며 캐시하지 않습니다.
    - 새 버전 설치는 skipWaiting으로 바로 활성화하고, activate에서 이전 캐시를 지운 뒤 clients.claim()으로 즉시 제어합니다.
 */
-const CACHE_NAME = 'dosu-rom-v1';
+const CACHE_NAME = 'dosu-rom-v2';
 const APP_SHELL = [
   './',
   './index.html',
