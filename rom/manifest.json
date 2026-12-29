@@ -1,0 +1,27 @@
+{
+  "id": "/sugyeong-motion-check/rom/",
+  "name": "도수 치료",
+  "short_name": "도수 치료",
+  "description": "목·허리·어깨 관절 가동 범위(ROM)를 사진으로 재는 참고 측정 앱 — 사진은 기기 안에서만 처리됩니다.",
+  "lang": "ko",
+  "start_url": "/sugyeong-motion-check/rom/",
+  "scope": "/sugyeong-motion-check/rom/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F5F0",
+  "theme_color": "#2F5249",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
