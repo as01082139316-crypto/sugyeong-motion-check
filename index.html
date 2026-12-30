@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2F5249">
 <title>수경명상센터 움직임 체크</title>
+<meta name="app-version" content="2.3">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -326,6 +327,50 @@
   .report-compare-callout { margin-top: 12px; background: #FFFDF4; border: 3px solid var(--gold); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
   .report-compare-callout p { margin: 0; font-size: 18px; font-weight: 800; color: #4A3506; line-height: 1.45; }
   .report-compare-callout .btn { width: 100%; min-height: 60px; font-size: 20px; }
+
+  /* ---------- v2.3: 격자 · 기준선 맞추기 · 전 사진 겹쳐보기 · 자동 맞춤 ---------- */
+  .tilt-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 10px; padding: 8px 10px; border: 2px solid var(--gold); border-radius: 12px; background: #FFFDF4; }
+  .tilt-row .ctx { flex: 1 1 180px; font-size: 16px; line-height: 1.4; }
+  .tilt-row .btn { min-height: 46px; padding: 6px 14px; font-size: 17px; }
+  .tilt-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--gold-soft); border: 2px solid var(--gold); color: #5E4207; font-size: 17px; font-weight: 800; white-space: nowrap; line-height: 1.3; }
+  .ghost-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; padding: 8px 10px; border: 2px solid var(--sage-line); border-radius: 12px; background: #FBFAF6; }
+  .ghost-op { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; color: var(--ink-2); flex: 1 1 210px; min-width: 0; margin: 0; }
+  .ghost-op input[type="range"] { flex: 1 1 90px; min-width: 0; height: 40px; accent-color: var(--sage); }
+  .ghost-op output { font-size: 16px; font-weight: 800; color: var(--sage-dark); min-width: 46px; text-align: right; }
+  .tip-camera { color: var(--sage-dark); font-weight: 700; }
+  .cmp-toggles { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .cmp-toggles .chip-toggle { min-height: 48px; font-size: 17px; padding: 6px 14px; }
+  .cmp-align-note { font-size: 16.5px; font-weight: 700; color: var(--ink-2); margin: -4px 2px 10px; line-height: 1.45; }
+  .cmp-upload-mini { min-height: 48px; font-size: 16px; padding: 4px 10px; border-radius: 12px; flex: 1 1 auto; }
+  .cmp-upload-tilt { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .cmp-upload-tilt .tilt-badge { font-size: 15px; padding: 4px 10px; }
+
+  /* 기준선 맞추기 모달 */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(14,28,23,0.66); z-index: 80; display: flex; align-items: flex-start; justify-content: center; padding: 10px; overflow-y: auto; }
+  .modal { width: 100%; max-width: 760px; background: var(--card); border: 3px solid var(--sage); border-radius: 18px; padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 10px; margin: auto 0; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .modal-head h3 { margin: 0; font-size: 23px; letter-spacing: -0.02em; }
+  .modal-head .btn { min-height: 46px; padding: 6px 16px; font-size: 17px; }
+  .modal .seg { align-self: flex-start; max-width: 100%; }
+  .modal .seg-btn { flex: 1 1 auto; }
+  .modal-hint { margin: 0; font-size: 17px; color: var(--ink-2); font-weight: 600; line-height: 1.45; }
+  .tilt-wrap { position: relative; border-radius: 12px; background: #E8EDE9; border: 2px solid var(--sage-line); overflow: hidden; display: flex; justify-content: center; }
+  #tiltCanvas { display: block; max-width: 100%; max-height: 50vh; width: auto; height: auto; touch-action: none; cursor: crosshair; }
+  .tilt-readout { margin: 0; font-size: 18px; font-weight: 800; color: var(--sage-dark); line-height: 1.42; min-height: 26px; }
+  .tilt-readout.warn { color: #8A3B12; }
+  .tilt-slider-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 17px; font-weight: 800; color: var(--ink-2); }
+  .tilt-slider-row input[type="range"] { flex: 1 1 150px; min-width: 0; height: 44px; accent-color: var(--sage); }
+  .tilt-slider-row output { min-width: 64px; text-align: right; font-size: 19px; font-weight: 800; color: var(--sage-dark); }
+  .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .modal-actions .btn { flex: 1 1 140px; min-height: 54px; font-size: 19px; }
+  @media (max-width: 640px) {
+    .modal { padding: 12px 10px 14px; gap: 8px; }
+    .modal-head h3 { font-size: 20px; }
+    .modal-hint { font-size: 16px; }
+    #tiltCanvas { max-height: 34vh; }
+    .tilt-readout { font-size: 17px; }
+    .cmp-upload-tilt .btn { flex: 1 1 44%; }
+  }
 </style>
 </head>
 <body data-tab="before" data-mode="front">
@@ -388,6 +433,7 @@
       <input type="file" id="fileAlbum" accept="image/*" hidden>
       <button class="chip-toggle" id="btnSingle" type="button" aria-pressed="false" title="수련 전·후 비교 없이 사진 한 장만 볼 때">한 장만 체크</button>
       <p class="tip" id="uploadTip"></p>
+      <p class="tip tip-camera" id="uploadCameraTip">휴대폰 기본 카메라의 '격자'를 켜고, 문틀·바닥선 하나가 같이 보이게 찍으면 가장 정확해요.</p>
     </div>
 
     <!-- v2.2: 전·후 비교 탭에서도 탭 이동 없이 바로 넣는 한 화면 2칸 카드 -->
@@ -409,6 +455,11 @@
           <button class="btn btn-secondary" id="cmpAlbBefore" type="button">앨범</button>
         </div>
         <button class="btn btn-secondary cmp-upload-edit" id="cmpEditBefore" type="button" hidden>수련 전 점 조정</button>
+        <div class="cmp-upload-tilt" id="cmpTiltRowBefore" hidden>
+          <button class="btn btn-secondary cmp-upload-mini" id="cmpTiltBtnBefore" type="button">기준선 맞추기</button>
+          <span class="tilt-badge" id="cmpTiltBadgeBefore" hidden></span>
+          <button class="btn btn-secondary cmp-upload-mini" id="cmpTiltResetBefore" type="button" hidden>초기화</button>
+        </div>
         <div class="cmp-upload-status" id="cmpStatusBefore"></div>
       </div>
       <div class="cmp-upload-card after" id="cmpCardAfter" data-side="after">
@@ -428,8 +479,18 @@
           <button class="btn btn-secondary" id="cmpAlbAfter" type="button">앨범</button>
         </div>
         <button class="btn btn-secondary cmp-upload-edit" id="cmpEditAfter" type="button" hidden>수련 후 점 조정</button>
+        <div class="cmp-upload-tilt" id="cmpTiltRowAfter" hidden>
+          <button class="btn btn-secondary cmp-upload-mini" id="cmpTiltBtnAfter" type="button">기준선 맞추기</button>
+          <span class="tilt-badge" id="cmpTiltBadgeAfter" hidden></span>
+          <button class="btn btn-secondary cmp-upload-mini" id="cmpTiltResetAfter" type="button" hidden>초기화</button>
+        </div>
         <div class="cmp-upload-status" id="cmpStatusAfter"></div>
       </div>
+      <div class="ghost-row" id="cmpGhostRow" hidden>
+        <button class="chip-toggle" id="cmpGhostBtn" type="button" aria-pressed="false">전 사진 겹쳐보기 가이드</button>
+        <label class="ghost-op" for="cmpGhostOpacity">투명도 <input type="range" id="cmpGhostOpacity" min="10" max="80" step="5" value="40"> <output id="cmpGhostOpacityOut">40%</output></label>
+      </div>
+      <p class="tip tip-camera">휴대폰 기본 카메라의 '격자'를 켜고, 문틀·바닥선 하나가 같이 보이게 찍으면 가장 정확해요.</p>
     </div>
 
     <div class="quick-compare" id="quickCompare" hidden>
@@ -447,6 +508,7 @@
       <div class="card-head">
         <div class="step-title"><span class="num">2</span><h2>관절 점 다듬기</h2><span class="ctx" id="stageCtx"></span></div>
         <div class="stage-checks">
+          <button class="chip-toggle" id="btnGridToggle" type="button" aria-pressed="true">그리드 ON</button>
           <label class="check-toggle"><input type="checkbox" id="chkGrid" checked><span>수직 기준선</span></label>
           <label class="check-toggle" id="chkHorizWrap"><input type="checkbox" id="chkHoriz" checked><span>수평 기준선</span></label>
         </div>
@@ -481,6 +543,16 @@
         <button class="btn btn-secondary" id="btnManual" type="button">직접 점 찍기</button>
         <button class="btn btn-secondary" id="btnClear" type="button">점 비우기</button>
         <button class="btn btn-secondary" id="btnMouth" type="button" hidden>입·턱 점 찍기</button>
+        <button class="btn btn-secondary" id="btnTilt" type="button">기준선 맞추기</button>
+      </div>
+      <div class="tilt-row" id="tiltRow" hidden>
+        <span class="tilt-badge" id="tiltBadge"></span>
+        <span class="ctx" id="tiltRowNote">기준선 보정이 적용되어 있어요. 수치는 보정된 사진 기준으로 계산됩니다.</span>
+        <button class="btn btn-secondary" id="btnTiltReset" type="button">초기화</button>
+      </div>
+      <div class="ghost-row" id="ghostRow" hidden>
+        <button class="chip-toggle" id="btnGhost" type="button" aria-pressed="false">전 사진 겹쳐보기 가이드</button>
+        <label class="ghost-op" for="ghostOpacity">투명도 <input type="range" id="ghostOpacity" min="10" max="80" step="5" value="40"> <output id="ghostOpacityOut">40%</output></label>
       </div>
       <div class="facedir" id="faceDirRow" hidden>
         <span id="faceDirLabel">측면 사진에서 얼굴 방향</span>
@@ -531,8 +603,13 @@
                 <button class="seg-btn active" id="viewSide" type="button" role="tab" aria-selected="true" aria-pressed="true">나란히</button>
                 <button class="seg-btn" id="viewSlider" type="button" role="tab" aria-selected="false" aria-pressed="false">겹쳐보기 슬라이더</button>
               </div>
+              <div class="cmp-toggles">
+                <button class="chip-toggle" id="btnAutoAlign" type="button" aria-pressed="true">기준선 자동 맞춤 ON</button>
+                <button class="chip-toggle" id="btnCompareGrid" type="button" aria-pressed="true">그리드 ON</button>
+              </div>
               <span class="ctx" id="cmpViewHint"></span>
             </div>
+            <p class="cmp-align-note" id="cmpAlignNote" hidden></p>
             <div class="cmp-summary" id="cmpSummary"></div>
             <div class="cmp-grid" id="cmpGrid">
               <figure>
@@ -598,6 +675,32 @@
     <p>본 결과는 움직임명상 수련 전·후 변화를 살피기 위한 참고 자료이며, 의학적 진단·치료를 대신하지 않습니다.</p>
   </footer>
 </main>
+
+<div class="modal-backdrop" id="tiltModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tiltTitle">
+    <div class="modal-head">
+      <h3 id="tiltTitle">기준선 맞추기</h3>
+      <button class="btn btn-secondary" id="tiltClose" type="button">닫기</button>
+    </div>
+    <p class="modal-hint" id="tiltSlotLabel"></p>
+    <div class="seg seg-small" role="group" aria-label="기준선 종류">
+      <button class="seg-btn active" id="tiltModeH" type="button" aria-pressed="true">수평선 (바닥선)</button>
+      <button class="seg-btn" id="tiltModeV" type="button" aria-pressed="false">수직선 (벽·문틀)</button>
+    </div>
+    <p class="modal-hint" id="tiltHint">바닥선 위의 두 점을 사진에 찍어 주세요. 점은 끌어서 미세 조정할 수 있어요.</p>
+    <div class="tilt-wrap"><canvas id="tiltCanvas" aria-label="기준선 두 점 찍기 그림"></canvas></div>
+    <p class="tilt-readout" id="tiltReadout" aria-live="polite"></p>
+    <div class="tilt-slider-row">
+      <label for="tiltSlider">미세 회전</label>
+      <input type="range" id="tiltSlider" min="-10" max="10" step="0.1" value="0">
+      <output id="tiltSliderOut">+0.0°</output>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="tiltRedo" type="button">두 점 다시 찍기</button>
+      <button class="btn btn-primary" id="tiltApply" type="button">적용</button>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -707,6 +810,10 @@
     singleMode: false,
     showGrid: true,
     showHoriz: true,
+    showFullGrid: true,     // v2.3: 가로·세로 10등분 그리드 + 중앙 중심선 + 바닥 기준선
+    ghostOn: false,         // v2.3: 수련 후 화면에서 수련 전 사진 반투명 겹쳐보기
+    ghostOpacity: 40,       // 10~80%
+    autoAlign: true,        // v2.3: 전·후 비교 기준선 자동 맞춤
     slots: { before: emptySlots(), after: emptySlots() },
     placing: null,          // { keys:[...], idx, kind:'body'|'mouth' }
     drag: null,             // { key }
@@ -858,6 +965,8 @@
     if (source && typeof source.close === 'function') { try { source.close(); } catch (e) {} }
     return {
       canvas: c, width: cw, height: ch,
+      orig: { canvas: c, width: cw, height: ch },   // v2.3: 비파괴 보정을 위한 원본 보관 (한 번도 덧그리지 않음)
+      tilt: 0,                                       // v2.3: 적용된 기준선 회전 보정 각도(°), +는 시계방향
       mode: mode || state.mode,
       points: {},
       lms: null,
@@ -1195,7 +1304,7 @@
       const slot = curSlot();
       if (!slot) return;
       if ((slot.mode || 'front') === 'front') ensureChin(slot);
-      drawView($('mainCanvas'), slot, { showGrid: state.showGrid, showHoriz: state.showHoriz, activeKey: state.drag ? state.drag.key : null });
+      drawView($('mainCanvas'), slot, viewOpts({ activeKey: state.drag ? state.drag.key : null }));
       renderMetrics(slot);
     });
   }
@@ -1213,7 +1322,7 @@
       if (key) {
         try { c.setPointerCapture(evt.pointerId); } catch (e) {}
         state.drag = { key: key };
-        drawView(c, slot, { showGrid: state.showGrid, showHoriz: state.showHoriz, activeKey: key });
+        drawView(c, slot, viewOpts({ activeKey: key }));
       }
     });
     c.addEventListener('pointermove', (evt) => {
@@ -1237,7 +1346,7 @@
       const slot = curSlot();
       if (slot) {
         if ((slot.mode || 'front') === 'front') ensureChin(slot);
-        drawView(c, slot, { showGrid: state.showGrid, showHoriz: state.showHoriz });
+        drawView(c, slot, viewOpts());
         renderMetrics(slot);
       }
       c.style.cursor = 'default';
@@ -1533,6 +1642,247 @@
   }
 
   /* ============================================================
+     v2.3: 기준선 회전 보정 (비파괴) · 격자 · 자동 맞춤 계산
+  ============================================================ */
+  function viewOpts(extra) {
+    return Object.assign({ showGrid: state.showGrid, showHoriz: state.showHoriz, showFullGrid: state.showFullGrid }, extra || {});
+  }
+  function rotFrameSize(W0, H0, deg) {
+    const t = deg * Math.PI / 180;
+    const c = Math.abs(Math.cos(t)), s = Math.abs(Math.sin(t));
+    return { w: Math.max(1, Math.round(W0 * c + H0 * s)), h: Math.max(1, Math.round(W0 * s + H0 * c)) };
+  }
+  // 정규화 좌표를 W0×H0 프레임 → W1×H1 프레임으로 (중심 기준 deg 회전, 화면 기준 시계방향 +)
+  function mapNormFrames(nx, ny, W0, H0, W1, H1, deg) {
+    const t = deg * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
+    const x = nx * W0 - W0 / 2, y = ny * H0 - H0 / 2;
+    return { x: (x * c - y * s + W1 / 2) / W1, y: (x * s + y * c + H1 / 2) / H1 };
+  }
+  function normAngle(deg) {
+    let a = deg;
+    while (a > 180) a -= 360;
+    while (a <= -180) a += 360;
+    return a;
+  }
+  function fmtAngle(deg) {
+    const v = Math.round(deg * 10) / 10;
+    return (v > 0 ? '+' : (v < 0 ? '-' : '±')) + Math.abs(v).toFixed(1) + '°';
+  }
+
+  // 사진과 관절 좌표를 함께 deg만큼 기울여 보정한다. 원본(slot.orig)은 그대로 두고, deg=0이면 원본 그대로 복원.
+  function setSlotTilt(slot, deg) {
+    if (!slot || !slot.orig) return;
+    const newDeg = Math.round(normAngle(deg) * 10) / 10;
+    const oldDeg = slot.tilt || 0;
+    if (Math.abs(newDeg - oldDeg) < 0.05) return;
+    const W0 = slot.orig.width, H0 = slot.orig.height;
+    const Wc = slot.width, Hc = slot.height;
+    const nf = rotFrameSize(W0, H0, newDeg);
+    const pts = {};
+    for (const k of Object.keys(slot.points)) {
+      const p = slot.points[k];
+      const o = mapNormFrames(p.x, p.y, Wc, Hc, W0, H0, -oldDeg);
+      const q = mapNormFrames(o.x, o.y, W0, H0, nf.w, nf.h, newDeg);
+      pts[k] = { x: clamp(q.x, 0, 1), y: clamp(q.y, 0, 1), source: p.source };
+    }
+    let lms = null;
+    if (slot.lms) {
+      lms = slot.lms.map(l => {
+        const o = mapNormFrames(l.x, l.y, Wc, Hc, W0, H0, -oldDeg);
+        const q = mapNormFrames(o.x, o.y, W0, H0, nf.w, nf.h, newDeg);
+        return { x: q.x, y: q.y, visibility: l.visibility };
+      });
+    }
+    const c = document.createElement('canvas');
+    c.width = nf.w; c.height = nf.h;
+    const cx = c.getContext('2d');
+    cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, nf.w, nf.h);
+    if (Math.abs(newDeg) < 1e-6) {
+      cx.drawImage(slot.orig.canvas, 0, 0);
+    } else {
+      cx.imageSmoothingEnabled = true;
+      try { cx.imageSmoothingQuality = 'high'; } catch (e) {}
+      cx.save();
+      cx.translate(nf.w / 2, nf.h / 2);
+      cx.rotate(newDeg * Math.PI / 180);
+      cx.drawImage(slot.orig.canvas, -W0 / 2, -H0 / 2);
+      cx.restore();
+    }
+    slot.canvas = c;
+    slot.width = nf.w; slot.height = nf.h;
+    slot.tilt = newDeg;
+    slot.points = pts;
+    slot.lms = lms;
+    if ((slot.mode || state.mode) === 'front') ensureChin(slot);
+  }
+
+  // 사진 아래쪽의 바닥 기준선 y (발목 점이 있으면 발목 높이, 없으면 아래쪽 90%)
+  function slotFloorY(slot) {
+    const H = slot.height, p = slot.points || {}, m = slot.mode || 'front';
+    const ys = [];
+    if (m === 'front') { if (p.ankL) ys.push(p.ankL.y * H); if (p.ankR) ys.push(p.ankR.y * H); }
+    else if (m === 'side') { if (p.sAnk) ys.push(p.sAnk.y * H); }
+    else if (m === 'flexion') { if (p.fAnk) ys.push(p.fAnk.y * H); }
+    else if (p.eAnk) ys.push(p.eAnk.y * H);
+    if (ys.length) return ys.reduce((a, b) => a + b, 0) / ys.length;
+    return H * 0.9;
+  }
+
+  // 전·후 자동 맞춤에 쓰는 기준점: 바닥(양 발목 중심), 골반·어깨·귀 높이, 신체 높이
+  function bodyAnchors(slot) {
+    if (!slot) return null;
+    const W = slot.width, H = slot.height, p = slot.points || {};
+    const m = slot.mode || 'front';
+    const g = (k) => p[k] ? { x: p[k].x * W, y: p[k].y * H } : null;
+    let floorPts = [], hipPts = [], shPts = [], earPts = [];
+    if (m === 'front') {
+      const aL = g('ankL'), aR = g('ankR');
+      if (!aL || !aR) return null;            // 양 발목 중심을 바닥 기준선으로
+      floorPts = [aL, aR];
+      hipPts = [g('hipL'), g('hipR')].filter(Boolean);
+      shPts = [g('shL'), g('shR')].filter(Boolean);
+      earPts = [g('earL'), g('earR')].filter(Boolean);
+    } else if (m === 'side') {
+      floorPts = [g('sAnk')].filter(Boolean); hipPts = [g('sHip')].filter(Boolean);
+      shPts = [g('sSh')].filter(Boolean); earPts = [g('sEar')].filter(Boolean);
+    } else if (m === 'flexion') {
+      floorPts = [g('fAnk')].filter(Boolean); hipPts = [g('fHip')].filter(Boolean);
+      shPts = [g('fSh')].filter(Boolean); earPts = [g('fEar')].filter(Boolean);
+    } else {
+      floorPts = [g('eAnk')].filter(Boolean); hipPts = [g('eHip')].filter(Boolean);
+      shPts = [g('eSh')].filter(Boolean); earPts = [g('eEar')].filter(Boolean);
+    }
+    if (!floorPts.length) return null;
+    const avg = (arr, k) => arr.length ? arr.reduce((a, q) => a + q[k], 0) / arr.length : null;
+    const floorX = avg(floorPts, 'x'), floorY = avg(floorPts, 'y');
+    const earY = avg(earPts, 'y'), shY = avg(shPts, 'y'), hipY = avg(hipPts, 'y');
+    const headY = earY != null ? earY : shY;
+    if (headY == null) return null;
+    const height = floorY - headY;
+    if (!(height > 12)) return null;
+    return { floorX: floorX, floorY: floorY, headY: headY, height: height, hipY: hipY, shY: shY, earY: earY };
+  }
+
+  // 두 사진 모두 기준점이 있으면 자동 맞춤 변환(수련 전 프레임을 공통 세계 좌표로)을 계산한다.
+  function getAutoAlign(before, after) {
+    const A = bodyAnchors(before), B = bodyAnchors(after);
+    if (!A || !B) return null;
+    const s = A.height / B.height;
+    if (!isFinite(s) || s < 0.3 || s > 3.2) return null;
+    const tx = A.floorX - B.floorX * s;
+    const ty = A.floorY - B.floorY * s;
+    const lines = [{ key: 'floor', label: '바닥선', y: A.floorY, strong: true }];
+    if (A.hipY != null) lines.push({ key: 'hip', label: '골반선', y: A.hipY });
+    if (A.shY != null) lines.push({ key: 'sh', label: '어깨선', y: A.shY });
+    if (A.earY != null) lines.push({ key: 'ear', label: '귀선', y: A.earY });
+    const topY = Math.min(A.headY, A.earY != null ? A.earY : A.headY, A.shY != null ? A.shY : A.headY) - A.height * 0.11;
+    if (topY > 4 && topY < A.floorY - 20) lines.push({ key: 'top', label: '정수리선', y: topY });
+    return {
+      s: s, tx: tx, ty: ty,
+      worldW: before.width, worldH: before.height,
+      axisX: A.floorX, floorY: A.floorY,
+      lines: lines, scalePct: Math.round(s * 100)
+    };
+  }
+
+  // 공통 격자 + 전·후에 함께 그리는 기준선(바닥·골반·어깨·귀·정수리) + 중심 수직축
+  function drawWorldGuides(ctx, align, W, H, opts) {
+    opts = opts || {};
+    const s = Math.max(W, H) / 1000;
+    const lw = (v) => Math.max(2, v * s);
+    const thin = (x1, y1, x2, y2, color, width, dash) => {
+      ctx.save(); ctx.setLineDash(dash || []); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'butt';
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore();
+    };
+    if (state.showFullGrid && !opts.hideGrid) {
+      for (let i = 1; i < 10; i++) {
+        const x = W * i / 10, y = H * i / 10;
+        thin(x, 0, x, H, 'rgba(16,34,28,0.22)', lw(2.8));
+        thin(x, 0, x, H, 'rgba(255,255,255,0.62)', lw(1.4));
+        thin(0, y, W, y, 'rgba(16,34,28,0.22)', lw(2.8));
+        thin(0, y, W, y, 'rgba(255,255,255,0.62)', lw(1.4));
+      }
+      thin(W / 2, 0, W / 2, H, 'rgba(16,34,28,0.35)', lw(3.4));
+      thin(W / 2, 0, W / 2, H, '#C89B3C', lw(2.2));
+    } else if (state.showGrid && !opts.hideGrid) {
+      for (let i = 1; i < 10; i++) {
+        const x = W * i / 10;
+        thin(x, 0, x, H, 'rgba(16,34,28,0.22)', lw(3), [lw(9), lw(12)]);
+        thin(x, 0, x, H, 'rgba(255,255,255,0.62)', lw(1.6), [lw(9), lw(12)]);
+      }
+    }
+    if (align.axisX != null) {
+      thin(align.axisX, 0, align.axisX, H, 'rgba(16,34,28,0.35)', lw(3.8), [lw(16), lw(12)]);
+      thin(align.axisX, 0, align.axisX, H, '#C89B3C', lw(2.4), [lw(16), lw(12)]);
+    }
+    for (const l of align.lines) {
+      thin(W * 0.02, l.y, W * 0.98, l.y, 'rgba(16,34,28,0.42)', lw(l.strong ? 4.6 : 3.4));
+      thin(W * 0.02, l.y, W * 0.98, l.y, l.strong ? '#C89B3C' : 'rgba(255,255,255,0.95)', lw(l.strong ? 2.8 : 2.0), l.strong ? [] : [lw(10), lw(8)]);
+      if (opts.labels !== false) {
+        const fs = Math.round(Math.max(24, Math.min(40, Math.max(W, H) * 0.030)));
+        ctx.save();
+        ctx.font = '700 ' + Math.round(fs * 0.8) + 'px ' + FONT_STACK;
+        const tw = ctx.measureText(l.label).width;
+        const padX = fs * 0.42, h = fs * 0.8 + fs * 0.36;
+        const bw = tw + padX * 2;
+        const bx = W - bw - 8, by = clamp(l.y - h / 2, 4, Math.max(4, H - h - 4));
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(bx, by, bw, h, h * 0.4); else ctx.rect(bx, by, bw, h);
+        ctx.fillStyle = l.strong ? 'rgba(200,155,60,0.95)' : 'rgba(16,34,28,0.86)';
+        ctx.fill();
+        ctx.fillStyle = l.strong ? '#1F2A26' : '#FFF9EC';
+        ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillText(l.label, bx + padX, by + h / 2 + fs * 0.04);
+        ctx.restore();
+      }
+    }
+  }
+
+  // 자동 맞춤 상태로 한쪽 패널을 그린다 (두 패널이 같은 worldW×worldH · 같은 격자 · 같은 기준선)
+  function drawAlignedPanel(canvas, slot, align, side, opts) {
+    opts = opts || {};
+    const W = align.worldW, H = align.worldH;
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#E8EDE9'; ctx.fillRect(0, 0, W, H);
+    ctx.save();
+    if (side === 'after') { ctx.translate(align.tx, align.ty); ctx.scale(align.s, align.s); }
+    drawImageAndOverlay(ctx, slot, {
+      showGrid: false, showHoriz: false, showFullGrid: false,
+      hideFullGrid: true, noLabels: opts.noLabels !== false, floorLabel: false
+    });
+    ctx.restore();
+    drawWorldGuides(ctx, align, W, H, opts);
+  }
+
+  // 리포트 PNG: 자동 맞춤 상태로 상자 안에 그린다
+  function fitDrawAlignedSlot(ctx, slot, side, align, boxX, boxY, boxW, boxH, radius) {
+    const sc = Math.min(boxW / align.worldW, boxH / align.worldH);
+    const dw = align.worldW * sc, dh = align.worldH * sc;
+    const dx = boxX + (boxW - dw) / 2, dy = boxY + (boxH - dh) / 2;
+    ctx.save();
+    rr(ctx, dx, dy, dw, dh, radius == null ? 12 : radius);
+    ctx.clip();
+    ctx.translate(dx, dy);
+    ctx.scale(sc, sc);
+    if (side === 'after') { ctx.translate(align.tx, align.ty); ctx.scale(align.s, align.s); }
+    drawImageAndOverlay(ctx, slot, {
+      showGrid: false, showHoriz: false, showFullGrid: false, hideFullGrid: true,
+      floorLabel: false, reserveRects: [{ x: 0, y: 0, w: 0.24, h: 0.105 }]
+    });
+    ctx.restore();
+    ctx.save();
+    rr(ctx, dx, dy, dw, dh, radius == null ? 12 : radius);
+    ctx.clip();
+    ctx.translate(dx, dy);
+    ctx.scale(sc, sc);
+    drawWorldGuides(ctx, align, align.worldW, align.worldH, {});
+    ctx.restore();
+  }
+
+  /* ============================================================
      오버레이 그리기
   ============================================================ */
   function drawView(canvas, slot, opts) {
@@ -1560,6 +1910,14 @@
 
     ctx.save();
     ctx.drawImage(slot.canvas, 0, 0, W, H);
+
+    // v2.3: 전 사진 겹쳐보기 가이드(반투명 고스트) — 점·격자 아래에 그린다
+    if (opts.ghost && opts.ghost.canvas) {
+      ctx.save();
+      ctx.globalAlpha = clamp(opts.ghost.opacity != null ? opts.ghost.opacity : 0.4, 0.05, 1);
+      ctx.drawImage(opts.ghost.canvas, 0, 0, W, H);
+      ctx.restore();
+    }
 
     const thin = (x1, y1, x2, y2, color, width, dash) => {
       ctx.save();
@@ -1670,8 +2028,26 @@
       thin(W * 0.03, yy, W * 0.97, yy, tint || 'rgba(255,255,255,0.9)', lw(1.8), [lw(10), lw(10)]);
     };
 
-    // 1) 수직 기준 격자선
-    if (opts.showGrid !== false) {
+    // 1) v2.3 전체 격자(가로·세로 10등분) + 중앙 수직 중심선(골드) + 하단 바닥 기준선
+    if (opts.showFullGrid !== false && !opts.hideFullGrid) {
+      for (let i = 1; i < 10; i++) {
+        const gx = W * i / 10, gy = H * i / 10;
+        thin(gx, 0, gx, H, 'rgba(16,34,28,0.22)', lw(2.8));
+        thin(gx, 0, gx, H, 'rgba(255,255,255,0.62)', lw(1.4));
+        thin(0, gy, W, gy, 'rgba(16,34,28,0.22)', lw(2.8));
+        thin(0, gy, W, gy, 'rgba(255,255,255,0.62)', lw(1.4));
+      }
+      thin(W / 2, 0, W / 2, H, 'rgba(16,34,28,0.35)', lw(3.4));
+      thin(W / 2, 0, W / 2, H, '#C89B3C', lw(2.2));
+      const fy = slotFloorY(slot);
+      thin(W * 0.02, fy, W * 0.98, fy, 'rgba(16,34,28,0.40)', lw(4.2));
+      thin(W * 0.02, fy, W * 0.98, fy, '#C89B3C', lw(2.6));
+      if (opts.floorLabel !== false) {
+        labels.push(() => pill('바닥 기준선', W * 0.04, fy - fontSize * 0.86, { fontSize: fontSize * 0.72, align: 'left', border: 'rgba(200,155,60,0.95)' }));
+      }
+    }
+    // 1-1) 기존 수직 기준 격자선 — 전체 격자가 꺼져 있을 때만
+    if (opts.showGrid !== false && (opts.showFullGrid === false || opts.hideFullGrid)) {
       for (let i = 1; i < 10; i++) {
         const x = W * i / 10;
         thin(x, 0, x, H, 'rgba(10,22,18,0.22)', lw(3), [lw(9), lw(12)]);
@@ -2066,6 +2442,11 @@
     const both = hasB && hasA && !state.singleMode;
     call.hidden = isCompare || !both;
     if (!call.hidden) $('reportCalloutText').textContent = '수련 전·후 두 장이 모두 준비됐어요. 한 장씩 따로 저장하지 않고, 두 장을 나란히 담은 [전·후 비교 리포트] 한 장으로 저장할 수 있어요.';
+    const gt = $('btnGridToggle');
+    if (gt) {
+      gt.setAttribute('aria-pressed', state.showFullGrid ? 'true' : 'false');
+      gt.textContent = '그리드 ' + (state.showFullGrid ? 'ON' : 'OFF');
+    }
   }
 
   function uploadStatusText(slot) {
@@ -2086,20 +2467,37 @@
       const card = $('cmpCard' + cap);
       const cv = $('cmpUp' + cap), empty = $('cmpEmpty' + cap), st = $('cmpState' + cap);
       const edit = $('cmpEdit' + cap), statusEl = $('cmpStatus' + cap);
+      const tiltRow = $('cmpTiltRow' + cap), tiltBadge = $('cmpTiltBadge' + cap), tiltReset = $('cmpTiltReset' + cap);
       card.classList.toggle('has', !!slot);
       if (slot) {
         empty.hidden = true; cv.hidden = false;
-        drawView(cv, slot, { showGrid: state.showGrid, showHoriz: state.showHoriz, noLabels: true });
+        const ghost = (side === 'after' && state.ghostOn && state.slots.before[mode])
+          ? { canvas: state.slots.before[mode].canvas, opacity: state.ghostOpacity / 100 } : null;
+        drawView(cv, slot, viewOpts({ noLabels: true, ghost: ghost }));
         st.textContent = '사진 있음 ✓'; st.className = 'cmp-upload-state on';
         edit.hidden = false;
         edit.textContent = (side === 'before' ? '수련 전' : '수련 후') + ' 점 조정';
-        statusEl.textContent = uploadStatusText(slot);
+        const t = slot.tilt || 0;
+        const hasTilt = Math.abs(t) >= 0.05;
+        tiltRow.hidden = false;
+        tiltBadge.hidden = !hasTilt;
+        if (hasTilt) tiltBadge.textContent = '보정 ' + fmtAngle(t);
+        tiltReset.hidden = !hasTilt;
+        statusEl.textContent = uploadStatusText(slot) + (hasTilt ? ' · 기준선 보정 ' + fmtAngle(t) : '');
       } else {
         empty.hidden = false; cv.hidden = true;
         st.textContent = '사진 없음'; st.className = 'cmp-upload-state off';
         edit.hidden = true;
+        tiltRow.hidden = true;
         statusEl.textContent = '';
       }
+    }
+    const hasBoth = !!state.slots.before[mode] && !!state.slots.after[mode];
+    $('cmpGhostRow').hidden = !hasBoth;
+    if (hasBoth) {
+      $('cmpGhostBtn').setAttribute('aria-pressed', state.ghostOn ? 'true' : 'false');
+      $('cmpGhostOpacity').value = String(state.ghostOpacity);
+      $('cmpGhostOpacityOut').textContent = state.ghostOpacity + '%';
     }
   }
 
@@ -2186,11 +2584,30 @@
       $('stageWarn').hidden = true;
       $('faceDirRow').hidden = true;
       $('btnMouth').hidden = true;
+      $('tiltRow').hidden = true;
+      $('ghostRow').hidden = true;
       $('stageStatus').textContent = '';
       return;
     }
     empty.hidden = true; cv.hidden = false; tools.hidden = false;
-    drawView(cv, slot, { showGrid: state.showGrid, showHoriz: state.showHoriz, activeKey: state.drag ? state.drag.key : null });
+
+    // v2.3: 기준선 보정 배지 · 초기화
+    const tilt = slot.tilt || 0;
+    const hasTilt = Math.abs(tilt) >= 0.05;
+    $('tiltRow').hidden = !hasTilt;
+    if (hasTilt) $('tiltBadge').textContent = '보정 ' + fmtAngle(tilt);
+
+    // v2.3: 수련 후 화면에서 수련 전 사진 겹쳐보기 가이드
+    const ghostAvail = state.tab === 'after' && !!state.slots.before[state.mode];
+    $('ghostRow').hidden = !ghostAvail;
+    if (ghostAvail) {
+      $('btnGhost').setAttribute('aria-pressed', state.ghostOn ? 'true' : 'false');
+      $('ghostOpacity').value = String(state.ghostOpacity);
+      $('ghostOpacityOut').textContent = state.ghostOpacity + '%';
+    }
+    const ghost = (ghostAvail && state.ghostOn)
+      ? { canvas: state.slots.before[state.mode].canvas, opacity: state.ghostOpacity / 100 } : null;
+    drawView(cv, slot, viewOpts({ activeKey: state.drag ? state.drag.key : null, ghost: ghost }));
 
     if (state.placing) {
       const q = state.placing.keys;
@@ -2298,8 +2715,16 @@
       return;
     }
     empty.hidden = true; body.hidden = false;
-    drawView($('cmpBefore'), b, { showGrid: state.showGrid, showHoriz: state.showHoriz, noLabels: true });
-    drawView($('cmpAfter'), a, { showGrid: state.showGrid, showHoriz: state.showHoriz, noLabels: true });
+
+    // v2.3: 기준선 자동 맞춤 (바닥선·중심축·신체 높이) — 두 사진 모두 기준점이 있으면 같은 격자 위에 놓는다
+    const align = state.autoAlign ? getAutoAlign(b, a) : null;
+    if (align) {
+      drawAlignedPanel($('cmpBefore'), b, align, 'before', { labels: true });
+      drawAlignedPanel($('cmpAfter'), a, align, 'after', { labels: true });
+    } else {
+      drawView($('cmpBefore'), b, viewOpts({ noLabels: true }));
+      drawView($('cmpAfter'), a, viewOpts({ noLabels: true }));
+    }
 
     // 나란히 / 겹쳐보기 슬라이더 보기 전환
     const isSlider = state.compareView === 'slider';
@@ -2316,9 +2741,29 @@
       ? '손가락으로 사진을 좌우로 끌어 겹쳐 보세요.'
       : '두 사진을 나란히 놓고 수치를 비교합니다.';
     if (isSlider) {
-      drawView($('slBefore'), b, { showGrid: state.showGrid, showHoriz: state.showHoriz, noLabels: true });
-      drawView($('slAfter'), a, { showGrid: state.showGrid, showHoriz: state.showHoriz, noLabels: true });
+      if (align) {
+        drawAlignedPanel($('slBefore'), b, align, 'before', { labels: false });
+        drawAlignedPanel($('slAfter'), a, align, 'after', { labels: false });
+      } else {
+        drawView($('slBefore'), b, viewOpts({ noLabels: true }));
+        drawView($('slAfter'), a, viewOpts({ noLabels: true }));
+      }
       applySliderPos();
+    }
+
+    // v2.3: 자동 맞춤 · 그리드 토글 상태
+    $('btnAutoAlign').setAttribute('aria-pressed', state.autoAlign ? 'true' : 'false');
+    $('btnAutoAlign').textContent = '기준선 자동 맞춤 ' + (state.autoAlign ? 'ON' : 'OFF');
+    $('btnCompareGrid').setAttribute('aria-pressed', state.showFullGrid ? 'true' : 'false');
+    $('btnCompareGrid').textContent = '그리드 ' + (state.showFullGrid ? 'ON' : 'OFF');
+    const alignNote = $('cmpAlignNote');
+    alignNote.hidden = false;
+    if (!state.autoAlign) {
+      alignNote.textContent = '기준선 자동 맞춤이 꺼져 있어요. 두 사진을 원래 크기와 위치 그대로 나란히 보여 줍니다.';
+    } else if (align) {
+      alignNote.textContent = '기준선 자동 맞춤: 바닥선(발목)과 중심축을 맞추고, 수련 후 사진을 수련 전 신체 높이의 ' + align.scalePct + '% 크기로 맞춰 같은 격자 위에 놓았어요. 공통 기준선은 수련 전 기준입니다.';
+    } else {
+      alignNote.textContent = '관절 점(발목·머리)이 부족해 자동 맞춤을 할 수 없어요. 각 사진의 [점 조정]에서 점을 채워 주세요.';
     }
 
     const bm = computeMetrics(b), am = computeMetrics(a);
@@ -2432,7 +2877,7 @@
     ctx.clip();
     ctx.translate(dx, dy);
     ctx.scale(sc, sc);
-    drawImageAndOverlay(ctx, slot, { showGrid: state.showGrid, showHoriz: state.showHoriz, reserveRects: reserveRects || null });
+    drawImageAndOverlay(ctx, slot, viewOpts({ reserveRects: reserveRects || null }));
     ctx.restore();
   }
 
@@ -2462,6 +2907,19 @@
     const rows = isCompare ? buildCompareRows(bm, am) : null;
     const hfRow = isCompare ? rows.find(r => r.id === 'headForward') : null;
 
+    // v2.3: 리포트에 자동 맞춤 · 회전 보정 · 격자 상태를 기록한다
+    const align = (isCompare && state.autoAlign) ? getAutoAlign(beforeSlot, afterSlot) : null;
+    const stateNotes = [];
+    if (align) stateNotes.push('기준선 자동 맞춤 적용(바닥선·중심축·신체 높이)');
+    const tiltParts = [];
+    if (isCompare) {
+      if (Math.abs(beforeSlot.tilt || 0) >= 0.05) tiltParts.push('수련 전 ' + fmtAngle(beforeSlot.tilt));
+      if (Math.abs(afterSlot.tilt || 0) >= 0.05) tiltParts.push('수련 후 ' + fmtAngle(afterSlot.tilt));
+    } else if (Math.abs(singleSlot.tilt || 0) >= 0.05) tiltParts.push(fmtAngle(singleSlot.tilt));
+    if (tiltParts.length) stateNotes.push('기준선 회전 보정: ' + tiltParts.join(' · '));
+    if (state.showFullGrid) stateNotes.push('격자 표시');
+    const stateNoteLine = stateNotes.join('  ·  ');
+
     const HDR = 172;
     const infoH = memo ? 124 : 86;
     const imgH = isCompare ? 600 : 720;
@@ -2471,7 +2929,7 @@
     const singleListH = isCompare ? 0 : (sm.length * rowH);
     const summaryH = isCompare ? 94 : 0;
     const contentEnd = contentTop + imgH + 24 + (isCompare ? tableH + summaryH : singleListH) + (isSide ? 44 : 0) + 24;
-    const footH = 176;
+    const footH = 176 + (stateNoteLine ? 36 : 0);
     const H = Math.ceil(contentEnd + footH);
 
     const cv = document.createElement('canvas');
@@ -2519,7 +2977,8 @@
       [beforeSlot, afterSlot].forEach((slot, i) => {
         const cx = PAD + i * (cardW + gap);
         fillRR(ctx, cx, cy, cardW, cardH, 22, '#FFFFFF', '#C5D3CC', 3);
-        fitDrawSlot(ctx, slot, cx + 12, cy + 12, cardW - 24, cardH - 24, 12, [{ x: 0, y: 0, w: 0.24, h: 0.105 }]);
+        if (align) fitDrawAlignedSlot(ctx, slot, i === 0 ? 'before' : 'after', align, cx + 12, cy + 12, cardW - 24, cardH - 24, 12);
+        else fitDrawSlot(ctx, slot, cx + 12, cy + 12, cardW - 24, cardH - 24, 12, [{ x: 0, y: 0, w: 0.24, h: 0.105 }]);
         rptPill(ctx, i === 0 ? '수련 전' : '수련 후', cx + 22, cy + 22, {
           fontSize: 26,
           bg: i === 0 ? '#2F5249' : '#C89B3C',
@@ -2651,9 +3110,14 @@
     const footTop = H - footH;
     ctx.fillStyle = '#C9D3CC'; ctx.fillRect(PAD, footTop, CW, 2);
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    let ty = footTop + 46;
+    if (stateNoteLine) {
+      ctx.font = '700 21px ' + FONT_STACK; ctx.fillStyle = '#2F5249';
+      ctx.fillText(fitText(ctx, stateNoteLine, CW), PAD, ty);
+      ty += 36;
+    }
     ctx.font = '600 23px ' + FONT_STACK; ctx.fillStyle = '#33433C';
     const lines = wrapText(ctx, DISCLAIMER, CW);
-    let ty = footTop + 46;
     for (const ln of lines) { ctx.fillText(ln, PAD, ty); ty += 36; }
     ty += 16;
     ctx.font = '800 20px ' + FONT_STACK; ctx.fillStyle = '#2F5249';
@@ -2683,6 +3147,246 @@
     document.body.appendChild(a); a.click(); a.remove();
     toast('리포트 이미지를 저장했습니다');
     try { $('reportPreview').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+  }
+
+  /* ============================================================
+     v2.3: 기준선 맞추기 모달 (두 점 찍기 · 슬라이더 · 적용/초기화)
+  ============================================================ */
+  const tiltEdit = { open: false, slot: null, side: null, kind: 'h', pts: [], dragIdx: -1, candidate: 0, fromPoints: false, valid: true, sliderTouched: false };
+
+  function twoPointDelta() {
+    if (tiltEdit.pts.length < 2 || !tiltEdit.slot) return null;
+    const s = tiltEdit.slot;
+    const a = tiltEdit.pts[0], b = tiltEdit.pts[1];
+    const dx = (b.x - a.x) * s.width, dy = (b.y - a.y) * s.height;
+    if (Math.hypot(dx, dy) < 8) return null;
+    let phi = Math.atan2(dy, dx) * R2D;
+    while (phi > 90) phi -= 180;
+    while (phi <= -90) phi += 180;
+    let delta;
+    if (tiltEdit.kind === 'h') delta = -phi;                    // 수평으로
+    else delta = (phi >= 0 ? 90 : -90) - phi;                   // 수직으로
+    return { phi: phi, delta: delta };
+  }
+
+  function openTiltModal(slot, side) {
+    if (!slot) return;
+    tiltEdit.open = true;
+    tiltEdit.slot = slot;
+    tiltEdit.side = side || null;
+    tiltEdit.pts = [];
+    tiltEdit.dragIdx = -1;
+    tiltEdit.candidate = slot.tilt || 0;
+    tiltEdit.sliderTouched = false;
+    const label = side === 'before' ? '수련 전' : (side === 'after' ? '수련 후' : (state.tab === 'before' ? (state.singleMode ? '지금 체크' : '수련 전') : '수련 후'));
+    $('tiltSlotLabel').textContent = label + ' · ' + MODES[slot.mode || state.mode].name + ' — 고른 선이 0.0° 수평(또는 90.0° 수직)이 되도록 사진을 기울여 보정합니다. 원본 사진은 그대로 보관됩니다.';
+    $('tiltModal').hidden = false;
+    setTiltKind('h');
+    try { document.body.style.overflow = 'hidden'; } catch (e) {}
+  }
+
+  function closeTiltModal() {
+    tiltEdit.open = false;
+    tiltEdit.slot = null;
+    tiltEdit.side = null;
+    tiltEdit.pts = [];
+    tiltEdit.dragIdx = -1;
+    $('tiltModal').hidden = true;
+    try { document.body.style.overflow = ''; } catch (e) {}
+  }
+
+  function setTiltKind(k) {
+    tiltEdit.kind = (k === 'v') ? 'v' : 'h';
+    tiltEdit.pts = [];
+    tiltEdit.dragIdx = -1;
+    tiltEdit.sliderTouched = false;
+    tiltEdit.candidate = tiltEdit.slot ? (tiltEdit.slot.tilt || 0) : 0;
+    $('tiltModeH').classList.toggle('active', tiltEdit.kind === 'h');
+    $('tiltModeV').classList.toggle('active', tiltEdit.kind === 'v');
+    $('tiltModeH').setAttribute('aria-pressed', tiltEdit.kind === 'h' ? 'true' : 'false');
+    $('tiltModeV').setAttribute('aria-pressed', tiltEdit.kind === 'v' ? 'true' : 'false');
+    $('tiltHint').textContent = tiltEdit.kind === 'h'
+      ? '바닥선(문턱·바닥 타일 이음선 등) 위의 두 점을 사진에 찍어 주세요. 점은 끌어서 미세 조정할 수 있어요.'
+      : '벽 모서리·문틀처럼 세로로 곧은 선 위의 두 점을 사진에 찍어 주세요. 점은 끌어서 미세 조정할 수 있어요.';
+    syncTiltModal();
+  }
+
+  function syncTiltModal() {
+    const slot = tiltEdit.slot;
+    if (!slot) return;
+    const oldTilt = slot.tilt || 0;
+    const two = twoPointDelta();
+    if (two && !tiltEdit.sliderTouched) {
+      tiltEdit.candidate = Math.round(normAngle(oldTilt + two.delta) * 10) / 10;
+      tiltEdit.fromPoints = true;
+    } else if (!two) {
+      tiltEdit.fromPoints = false;
+      if (!tiltEdit.sliderTouched) tiltEdit.candidate = oldTilt;
+    }
+    tiltEdit.valid = Math.abs(tiltEdit.candidate - oldTilt) <= 45.01;
+
+    const sl = $('tiltSlider');
+    const lo = Math.min(-10, Math.floor(Math.min(oldTilt, tiltEdit.candidate)));
+    const hi = Math.max(10, Math.ceil(Math.max(oldTilt, tiltEdit.candidate)));
+    sl.min = String(lo); sl.max = String(hi);
+    sl.value = String(Math.round(tiltEdit.candidate * 10) / 10);
+    $('tiltSliderOut').textContent = fmtAngle(tiltEdit.candidate);
+
+    const ro = $('tiltReadout');
+    ro.classList.toggle('warn', !tiltEdit.valid);
+    let msg = '';
+    if (!tiltEdit.valid) {
+      msg = '한 번에 45°를 넘게 기울어져요. 두 점을 다시 찍어 주세요.';
+    } else if (two && tiltEdit.fromPoints) {
+      if (tiltEdit.kind === 'h') {
+        msg = '두 점을 이은 선이 가로에서 ' + (two.phi >= 0 ? '+' : '-') + Math.abs(two.phi).toFixed(1) + '° 기울어져 있어요 → 보정 ' + fmtAngle(tiltEdit.candidate) + ' 적용 시 0.0° 수평이 됩니다.';
+      } else {
+        const dev = Math.max(0, 90 - Math.abs(two.phi));
+        msg = '두 점을 이은 선이 세로에서 ' + dev.toFixed(1) + '° 기울어져 있어요 → 보정 ' + fmtAngle(tiltEdit.candidate) + ' 적용 시 90.0° 수직이 됩니다.';
+      }
+      if (Math.abs(oldTilt) >= 0.05) msg += ' (이미 적용된 보정 ' + fmtAngle(oldTilt) + ' 포함)';
+    } else if (two) {
+      msg = '손 미세 조정: 보정 ' + fmtAngle(tiltEdit.candidate) + ' — 사진 위 점을 다시 끌면 두 점 기준으로 돌아갑니다.';
+    } else if (tiltEdit.sliderTouched && Math.abs(tiltEdit.candidate - oldTilt) >= 0.05) {
+      msg = '손 미세 조정: 보정 ' + fmtAngle(tiltEdit.candidate) + ' (지금 적용된 보정 ' + fmtAngle(oldTilt) + '에서 ' + fmtAngle(tiltEdit.candidate - oldTilt) + ' 회전)';
+    } else {
+      msg = '사진 위에 두 점을 찍어 주세요. (' + tiltEdit.pts.length + '/2)' + (Math.abs(oldTilt) >= 0.05 ? ' · 지금 적용된 보정 ' + fmtAngle(oldTilt) : '');
+    }
+    ro.textContent = msg;
+    $('tiltApply').disabled = !tiltEdit.valid;
+    drawTiltModalCanvas();
+  }
+
+  function drawTiltModalCanvas() {
+    const slot = tiltEdit.slot;
+    if (!slot) return;
+    const cv = $('tiltCanvas');
+    const W = slot.width, H = slot.height;
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(slot.canvas, 0, 0, W, H);
+    const s = Math.max(W, H) / 1000;
+    const lw = (v) => Math.max(2, v * s);
+    // 두 점을 잡기 쉽게 3등분 안내선
+    ctx.save();
+    ctx.strokeStyle = 'rgba(16,34,28,0.22)'; ctx.lineWidth = lw(2);
+    for (let i = 1; i < 3; i++) {
+      ctx.beginPath(); ctx.moveTo(W * i / 3, 0); ctx.lineTo(W * i / 3, H); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, H * i / 3); ctx.lineTo(W, H * i / 3); ctx.stroke();
+    }
+    ctx.restore();
+    const a = tiltEdit.pts[0], b = tiltEdit.pts[1];
+    const px = (p) => ({ x: p.x * W, y: p.y * H });
+    if (a && b) {
+      const A = px(a), B = px(b);
+      const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+      // 목표 기준선 (가로 또는 세로)
+      ctx.save();
+      ctx.lineCap = 'round'; ctx.setLineDash([lw(12), lw(10)]);
+      if (tiltEdit.kind === 'h') {
+        ctx.strokeStyle = 'rgba(16,34,28,0.5)'; ctx.lineWidth = lw(4.4);
+        ctx.beginPath(); ctx.moveTo(0, my); ctx.lineTo(W, my); ctx.stroke();
+        ctx.strokeStyle = '#C89B3C'; ctx.lineWidth = lw(2.6);
+        ctx.beginPath(); ctx.moveTo(0, my); ctx.lineTo(W, my); ctx.stroke();
+      } else {
+        ctx.strokeStyle = 'rgba(16,34,28,0.5)'; ctx.lineWidth = lw(4.4);
+        ctx.beginPath(); ctx.moveTo(mx, 0); ctx.lineTo(mx, H); ctx.stroke();
+        ctx.strokeStyle = '#C89B3C'; ctx.lineWidth = lw(2.6);
+        ctx.beginPath(); ctx.moveTo(mx, 0); ctx.lineTo(mx, H); ctx.stroke();
+      }
+      ctx.restore();
+      // 두 점을 이은 선
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(10,22,18,0.55)'; ctx.lineWidth = lw(8);
+      ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
+      ctx.strokeStyle = '#FFFDF6'; ctx.lineWidth = lw(4.4);
+      ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
+      ctx.restore();
+    }
+    const r = Math.max(16 * s, 10);
+    [a, b].forEach((pt, i) => {
+      if (!pt) return;
+      const P = px(pt);
+      ctx.save();
+      ctx.beginPath(); ctx.arc(P.x, P.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = '#C89B3C'; ctx.fill();
+      ctx.lineWidth = Math.max(2.4, r * 0.3); ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(P.x, P.y, r + r * 0.4 + 2, 0, Math.PI * 2);
+      ctx.lineWidth = Math.max(1.5, r * 0.16); ctx.strokeStyle = 'rgba(10,22,18,0.7)'; ctx.stroke();
+      ctx.font = '800 ' + Math.round(r * 1.15) + 'px ' + FONT_STACK;
+      ctx.fillStyle = '#1F2A26'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(String(i + 1), P.x, P.y + r * 0.06);
+      ctx.restore();
+    });
+  }
+
+  function applyTiltModal() {
+    const slot = tiltEdit.slot;
+    if (!slot || !tiltEdit.valid) return;
+    setSlotTilt(slot, tiltEdit.candidate);
+    closeTiltModal();
+    if (state.tab === 'compare') { renderCompareUpload(); renderCompare(); renderBadges(); }
+    else render();
+    toast('기준선을 맞췄어요 · 보정 ' + fmtAngle(slot.tilt || 0));
+  }
+
+  function resetSlotTilt(slot) {
+    if (!slot || !slot.tilt) return;
+    setSlotTilt(slot, 0);
+    if (state.tab === 'compare') { renderCompareUpload(); renderCompare(); renderBadges(); }
+    else render();
+    toast('기준선 보정을 초기화했어요 (원본 사진 그대로).');
+  }
+
+  function tiltPos(evt) {
+    const cv = $('tiltCanvas');
+    const rect = cv.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
+    const nx = clamp((evt.clientX - rect.left) / rect.width, 0, 1);
+    const ny = clamp((evt.clientY - rect.top) / rect.height, 0, 1);
+    return { x: nx, y: ny, px: nx * rect.width, py: ny * rect.height, rect: rect };
+  }
+
+  function bindTiltModal() {
+    const cv = $('tiltCanvas');
+    cv.addEventListener('pointerdown', (evt) => {
+      if (!tiltEdit.open || !tiltEdit.slot) return;
+      evt.preventDefault();
+      const pos = tiltPos(evt);
+      if (!pos) return;
+      let hit = -1, hitD = Infinity;
+      for (let i = 0; i < tiltEdit.pts.length; i++) {
+        const p = tiltEdit.pts[i];
+        const d = Math.hypot(p.x * pos.rect.width - pos.px, p.y * pos.rect.height - pos.py);
+        if (d <= 32 && d < hitD) { hit = i; hitD = d; }
+      }
+      if (hit >= 0) {
+        tiltEdit.dragIdx = hit;
+      } else if (tiltEdit.pts.length >= 2) {
+        tiltEdit.pts = [{ x: pos.x, y: pos.y }];
+        tiltEdit.dragIdx = 0;
+      } else {
+        tiltEdit.pts.push({ x: pos.x, y: pos.y });
+        tiltEdit.dragIdx = tiltEdit.pts.length - 1;
+      }
+      try { cv.setPointerCapture(evt.pointerId); } catch (e) {}
+      tiltEdit.sliderTouched = false;
+      syncTiltModal();
+    });
+    cv.addEventListener('pointermove', (evt) => {
+      if (!tiltEdit.open || tiltEdit.dragIdx < 0) return;
+      const pos = tiltPos(evt);
+      if (!pos) return;
+      tiltEdit.pts[tiltEdit.dragIdx] = { x: pos.x, y: pos.y };
+      tiltEdit.sliderTouched = false;
+      syncTiltModal();
+    });
+    const end = () => { tiltEdit.dragIdx = -1; };
+    cv.addEventListener('pointerup', end);
+    cv.addEventListener('pointercancel', end);
   }
 
   /* ============================================================
@@ -2777,6 +3481,45 @@
       state.showHoriz = !!e.target.checked;
       updateAll();
     });
+    // v2.3: 그리드 ON/OFF · 기준선 맞추기 · 전 사진 겹쳐보기 가이드
+    $('btnGridToggle').addEventListener('click', () => {
+      state.showFullGrid = !state.showFullGrid;
+      updateAll();
+    });
+    $('btnTilt').addEventListener('click', () => {
+      const slot = curSlot();
+      if (slot) openTiltModal(slot, state.tab);
+    });
+    $('btnTiltReset').addEventListener('click', () => resetSlotTilt(curSlot()));
+    function setGhost(on) {
+      state.ghostOn = !!on;
+      if (state.tab === 'compare') { renderCompareUpload(); renderBadges(); }
+      else renderStage();
+    }
+    $('btnGhost').addEventListener('click', () => setGhost(!state.ghostOn));
+    $('cmpGhostBtn').addEventListener('click', () => setGhost(!state.ghostOn));
+    $('ghostOpacity').addEventListener('input', (e) => {
+      state.ghostOpacity = clamp(Number(e.target.value) || 40, 10, 80);
+      renderStage();
+    });
+    $('cmpGhostOpacity').addEventListener('input', (e) => {
+      state.ghostOpacity = clamp(Number(e.target.value) || 40, 10, 80);
+      renderCompareUpload();
+    });
+    // v2.3: 기준선 맞추기 모달
+    $('tiltClose').addEventListener('click', closeTiltModal);
+    $('tiltModeH').addEventListener('click', () => setTiltKind('h'));
+    $('tiltModeV').addEventListener('click', () => setTiltKind('v'));
+    $('tiltRedo').addEventListener('click', () => { tiltEdit.pts = []; tiltEdit.dragIdx = -1; tiltEdit.sliderTouched = false; syncTiltModal(); });
+    $('tiltApply').addEventListener('click', applyTiltModal);
+    $('tiltSlider').addEventListener('input', (e) => {
+      tiltEdit.candidate = Math.round(Number(e.target.value) * 10) / 10;
+      tiltEdit.sliderTouched = true;
+      syncTiltModal();
+    });
+    $('tiltModal').addEventListener('click', (e) => { if (e.target === $('tiltModal')) closeTiltModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && tiltEdit.open) closeTiltModal(); });
+    bindTiltModal();
     $('btnDetect').addEventListener('click', async () => {
       const slot = curSlot();
       if (!slot) return;
@@ -2825,6 +3568,13 @@
     $('cmpEditAfter').addEventListener('click', () => { setTab('after'); scrollToCard('stageCard'); });
     $('cmpWarnEditBefore').addEventListener('click', () => { setTab('before'); scrollToCard('stageCard'); });
     $('cmpWarnEditAfter').addEventListener('click', () => { setTab('after'); scrollToCard('stageCard'); });
+    // v2.3: 비교 화면 카드에서 사진별 기준선 맞추기 · 초기화
+    $('cmpTiltBtnBefore').addEventListener('click', () => openTiltModal(state.slots.before[state.mode], 'before'));
+    $('cmpTiltBtnAfter').addEventListener('click', () => openTiltModal(state.slots.after[state.mode], 'after'));
+    $('cmpTiltResetBefore').addEventListener('click', () => resetSlotTilt(state.slots.before[state.mode]));
+    $('cmpTiltResetAfter').addEventListener('click', () => resetSlotTilt(state.slots.after[state.mode]));
+    $('btnAutoAlign').addEventListener('click', () => { state.autoAlign = !state.autoAlign; renderCompare(); });
+    $('btnCompareGrid').addEventListener('click', () => { state.showFullGrid = !state.showFullGrid; updateAll(); });
     $('btnGoCompare').addEventListener('click', () => setTab('compare'));
     $('viewSide').addEventListener('click', () => setCompareView('side'));
     $('viewSlider').addEventListener('click', () => setCompareView('slider'));
@@ -2853,7 +3603,7 @@
 
     window.addEventListener('online', () => { if (ai.status === 'offline') loadAI(); });
     window.addEventListener('resize', () => {
-      if (state.tab !== 'compare' && curSlot()) drawView($('mainCanvas'), curSlot(), { showGrid: state.showGrid, showHoriz: state.showHoriz });
+      if (state.tab !== 'compare' && curSlot()) drawView($('mainCanvas'), curSlot(), viewOpts());
     });
   }
 
@@ -2886,7 +3636,21 @@
     renderBadges: renderBadges,
     renderCompareUpload: renderCompareUpload,
     applySliderPos: applySliderPos,
-    setCompareView: setCompareView
+    setCompareView: setCompareView,
+    viewOpts: viewOpts,
+    setSlotTilt: setSlotTilt,
+    getAutoAlign: getAutoAlign,
+    bodyAnchors: bodyAnchors,
+    slotFloorY: slotFloorY,
+    fmtAngle: fmtAngle,
+    openTiltModal: openTiltModal,
+    closeTiltModal: closeTiltModal,
+    setTiltKind: setTiltKind,
+    syncTiltModal: syncTiltModal,
+    applyTiltModal: applyTiltModal,
+    resetSlotTilt: resetSlotTilt,
+    drawAlignedPanel: drawAlignedPanel,
+    tiltEdit: tiltEdit
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

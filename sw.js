@@ -1,11 +1,11 @@
-/* 수경명상센터 움직임 체크 — Service Worker (v2-2)
+/* 수경명상센터 움직임 체크 — Service Worker (v2-3)
    - 앱 셸(index.html, manifest.json, 아이콘)만 캐시합니다.
    - HTML(index.html, /)과 페이지 이동(navigation)은 network-first:
      GitHub Pages에 새 버전이 올라오면 홈 화면 아이콘 앱에서도 바로 반영되고, 오프라인이면 캐시를 보여 줍니다.
    - MediaPipe CDN 등 외부 요청은 network-first로 그대로 통과시키며 캐시하지 않습니다.
    - 새 버전 설치는 skipWaiting으로 바로 활성화하고, activate에서 이전 캐시를 지운 뒤 clients.claim()으로 즉시 제어합니다.
 */
-const CACHE_NAME = 'sugyeong-motion-v2-2';
+const CACHE_NAME = 'sugyeong-motion-v2-3';
 const APP_SHELL = [
   './',
   './index.html',
